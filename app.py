@@ -18,13 +18,14 @@ mail = Mail(app)
 EMPRESA_INFO = {
     'nombre': 'Gang Lian',
     'subtitulo': 'Mining Group SAC',
-    'descripcion': 'Líderes en la industria minera con más de 15 años de experiencia',
+    'descripcion': 'Líderes en soluciones integrales de office con más de 16 años de experiencia',
     'telefono': '+51 (1) 2345-6789',
     'email': 'info@ganglian.com.pe',
     'ubicacion': 'Lima, Perú',
-    'años_experiencia': 15,
+    'años_experiencia': 16,
     'empleados': 500,
     'clientes': 50,
+    'fundacion': 2008,
 }
 
 SERVICIOS = [

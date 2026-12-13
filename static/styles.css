@@ -1439,3 +1439,259 @@ body {
         gap: 20px;
     }
 }
+
+/* ========== ESTILOS ACTUALIZADOS PARA NOSOTROS ========== */
+
+.about-section {
+    background: var(--white);
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.about-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-subtitle {
+    font-size: 1.8rem;
+    color: var(--secondary);
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--primary);
+    display: inline-block;
+}
+
+.about-block p {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+.corporate-culture {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.culture-item {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.culture-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.culture-item h4 {
+    font-size: 1.3rem;
+    color: var(--secondary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.culture-item h4 i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.culture-item p {
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.advantages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.advantage-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary);
+}
+
+.advantage-item:hover {
+    transform: translateX(10px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, #f0f4f8 0%, #e8f0f8 100%);
+}
+
+.advantage-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 12px;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.advantage-content h4 {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.advantage-content p {
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    text-align: left;
+    margin: 0;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.about-stats .stat {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--primary) 0%, #9d1a2f 100%);
+    border-radius: 15px;
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+}
+
+.about-stats .stat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(196, 30, 58, 0.3);
+}
+
+.about-stats .stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.about-stats .stat-name {
+    font-size: 0.95rem;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+    .corporate-culture {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .advantage-item {
+        grid-template-columns: 50px 1fr;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .advantage-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .corporate-culture {
+        grid-template-columns: 1fr;
+    }
+
+    .advantage-item {
+        grid-template-columns: 50px 1fr;
+    }
+
+    .about-subtitle {
+        font-size: 1.3rem;
+    }
+
+    .about-block p {
+        font-size: 0.95rem;
+        text-align: left;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .about-stats .stat {
+        padding: 20px;
+    }
+
+    .about-stats .stat-value {
+        font-size: 2rem;
+    }
+
+    .about-stats .stat-name {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .corporate-culture {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .advantage-item {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .advantage-icon {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .about-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .about-block p {
+        font-size: 0.9rem;
+    }
+
+    .about-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .about-stats .stat {
+        padding: 15px;
+    }
+
+    .about-stats .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .about-stats .stat-name {
+        font-size: 0.8rem;
+    }
+}
