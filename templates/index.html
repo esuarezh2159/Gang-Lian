@@ -68,9 +68,61 @@
         </div>
     </nav>
 
-    <!-- Hero Section - Página Principal FULLSCREEN -->
+    <!-- Hero Section - Página Principal FULLSCREEN Mejorado -->
     <section class="hero-fullscreen" id="inicio">
-        <div class="hero-fullscreen-image hero-carousel" style="background-image: url('{{ url_for('static', filename='f1.jpg') }}');"></div>
+        <!-- Carousel de Imágenes -->
+        <div class="hero-carousel-container">
+            <div class="hero-carousel-slide active" style="background-image: url('{{ url_for('static', filename='f1.jpg') }}');"></div>
+            <div class="hero-carousel-slide" style="background-image: url('{{ url_for('static', filename='f2.jpg') }}');"></div>
+            <div class="hero-carousel-slide" style="background-image: url('{{ url_for('static', filename='f3.jpg') }}');"></div>
+            <div class="hero-carousel-slide" style="background-image: url('{{ url_for('static', filename='f4.jpg') }}');"></div>
+        </div>
+        
+        <!-- Overlay Degradado -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Contenido Principal -->
+        <div class="hero-content-wrapper">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> CATÁLOGO 2027
+                </div>
+                
+                <h1 class="hero-main-title">
+                    Soluciones Integrales de Office
+                </h1>
+                
+                <p class="hero-description">
+                    Desde China al mundo: Plataformas elevadoras, escritorios ergonómicos y mobiliario corporativo de clase mundial
+                </p>
+                
+                <div class="hero-highlights">
+                    <div class="highlight-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>16+ Años de Experiencia</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Homologado por Las Bambas</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Servicio Llave en Mano</span>
+                    </div>
+                </div>
+                
+                <div class="hero-cta-buttons">
+                    <a href="#productos" class="btn-hero btn-hero-primary">
+                        <i class="fas fa-catalog"></i>
+                        Ver Catálogo Completo
+                    </a>
+                    <a href="#contacto" class="btn-hero btn-hero-secondary">
+                        <i class="fas fa-envelope"></i>
+                        Solicitar Cotización
+                    </a>
+                </div>
+            </div>
+        </div>
         
         <!-- Controles del Carousel -->
         <div class="hero-carousel-controls">
@@ -88,18 +140,45 @@
             </button>
         </div>
         
-        <div class="hero-fullscreen-content">
-            <div class="catalog-label">CATÁLOGO 2027</div>
-            <h1 class="hero-title">Soluciones Integrales en Minería</h1>
-            <p class="hero-subtitle">{{ empresa.descripcion }}</p>
-            <div class="hero-buttons">
-                <a href="#productos" class="btn-primary">
-                    Ver Catálogo
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="#contacto" class="btn-secondary">
-                    Solicitar Cotización
-                </a>
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <span>Desplázate para más</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Sección de Estadísticas Rápidas -->
+    <section class="quick-stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <h3>2008</h3>
+                    <p>Año de Fundación</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>16+</h3>
+                    <p>Años Experiencia</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>500+</h3>
+                    <p>Empleados</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>50+</h3>
+                    <p>Clientes Estratégicos</p>
+                </div>
             </div>
         </div>
     </section>

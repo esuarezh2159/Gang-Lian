@@ -1,28 +1,26 @@
-// ========== HERO CAROUSEL ==========
+// ========== HERO CAROUSEL - MEJORADO ==========
 
-const heroCarousel = document.querySelector('.hero-carousel');
+const heroCarouselSlides = document.querySelectorAll('.hero-carousel-slide');
 const carouselDots = document.querySelectorAll('.carousel-dot');
-const carouselImages = ['f1.jpg', 'f2.jpg', 'f3.jpg', 'f4.jpg'];
 let currentSlide = 0;
 let autoSlideTimer;
 
 function updateCarousel(slideIndex) {
-    if (slideIndex >= carouselImages.length) {
+    if (slideIndex >= heroCarouselSlides.length) {
         currentSlide = 0;
     } else if (slideIndex < 0) {
-        currentSlide = carouselImages.length - 1;
+        currentSlide = heroCarouselSlides.length - 1;
     } else {
         currentSlide = slideIndex;
     }
     
-    // Actualizar fondo - usar ruta relativa simple
-    const imageUrl = `/static/${carouselImages[currentSlide]}`;
-    heroCarousel.style.backgroundImage = `url('${imageUrl}')`;
+    // Remover clase active de todos
+    heroCarouselSlides.forEach(slide => slide.classList.remove('active'));
+    carouselDots.forEach(dot => dot.classList.remove('active'));
     
-    // Actualizar puntos indicadores
-    carouselDots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentSlide);
-    });
+    // Agregar clase active al slide actual
+    heroCarouselSlides[currentSlide].classList.add('active');
+    carouselDots[currentSlide].classList.add('active');
     
     // Reiniciar auto-slide
     clearTimeout(autoSlideTimer);
@@ -32,7 +30,7 @@ function updateCarousel(slideIndex) {
 function startAutoSlide() {
     autoSlideTimer = setTimeout(() => {
         updateCarousel(currentSlide + 1);
-    }, 5000);
+    }, 6000);
 }
 
 // Event listeners para botones
@@ -74,7 +72,7 @@ if (controls) {
     });
 }
 
-console.log('Carousel inicializado');
+console.log('Carousel mejorado inicializado');
 
 // ========== CATÁLOGO TABS ==========
 
