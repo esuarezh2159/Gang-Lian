@@ -40,24 +40,70 @@ EMPRESA_INFO = {
 
 SERVICIOS = [
     {
-        'titulo': 'Extracción Minera',
-        'descripcion': 'Extracción segura y eficiente de minerales con tecnología de última generación.',
-        'icono': 'mountain'
+        'titulo': 'Servicio de Diseño',
+        'descripcion': 'Diseño integral personalizado de espacios y soluciones de office. Nuestro equipo especializado crea layouts optimizados adaptados a tus necesidades específicas, integrando ergonomía, funcionalidad y estética corporativa.',
+        'icono': 'pencil-ruler',
+        'detalles': [
+            'Consultoría de espacios',
+            'Diseño 3D personalizado',
+            'Análisis de flujo de trabajo',
+            'Propuestas personalizadas'
+        ]
     },
     {
-        'titulo': 'Procesamiento',
-        'descripcion': 'Procesamiento de minerales con estándares internacionales de calidad.',
-        'icono': 'industry'
+        'titulo': 'Servicio de Fabricación',
+        'descripcion': 'Fabricación a medida de mobiliario y componentes con estándares de calidad internacional. Utilizamos materiales premium y tecnología de punta en nuestros talleres para garantizar productos duraderos y funcionales.',
+        'icono': 'wrench',
+        'detalles': [
+            'Fabricación personalizada',
+            'Control de calidad riguroso',
+            'Producción eficiente',
+            'Acabados premium'
+        ]
     },
     {
-        'titulo': 'Distribución',
-        'descripcion': 'Logística y distribución confiable a nivel nacional e internacional.',
-        'icono': 'box'
+        'titulo': 'Servicio de Distribución y Entrega',
+        'descripcion': 'Logística completa y distribución confiable a nivel nacional e internacional. Manejamos desde el almacenaje hasta la entrega con tracking en tiempo real y manejo especializado de equipos sensibles.',
+        'icono': 'truck',
+        'detalles': [
+            'Logística nacional e internacional',
+            'Tracking en tiempo real',
+            'Manejo especializado',
+            'Entregas puntuales'
+        ]
     },
     {
-        'titulo': 'Sostenibilidad',
-        'descripcion': 'Compromiso con prácticas mineras responsables y ambiental.',
-        'icono': 'leaf'
+        'titulo': 'Servicio de Instalación',
+        'descripcion': 'Instalación profesional en obra por equipo especializado. Garantizamos montaje correcto, ajustes finales y verificación de funcionamiento de todos los sistemas para operación óptima desde el día 1.',
+        'icono': 'tools',
+        'detalles': [
+            'Equipo especializado en sitio',
+            'Montaje profesional',
+            'Verificación de funcionamiento',
+            'Capacitación de usuarios'
+        ]
+    },
+    {
+        'titulo': 'Servicio de Mantenimiento y Reparación',
+        'descripcion': 'Mantenimiento preventivo y reparación garantizada para prolongar la vida útil de equipos. Ofrecemos planes de mantenimiento personalizado y servicio técnico rápido ante cualquier inconveniente.',
+        'icono': 'hammer',
+        'detalles': [
+            'Mantenimiento preventivo',
+            'Reparaciones especializadas',
+            'Reemplazo de componentes',
+            'Garantía extendida'
+        ]
+    },
+    {
+        'titulo': 'Servicio Posventa',
+        'descripcion': 'Soporte integral después de la venta con garantía completa. Nuestro equipo está disponible para resolver dudas, realizar ajustes y ofrecer asesoramiento técnico continuo durante toda la vida útil del producto.',
+        'icono': 'headset',
+        'detalles': [
+            'Soporte técnico 24/7',
+            'Atención al cliente dedicada',
+            'Garantía extendida disponible',
+            'Asesoramiento continuo'
+        ]
     }
 ]
 

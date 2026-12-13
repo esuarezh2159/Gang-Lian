@@ -387,14 +387,31 @@
     <section id="servicios" class="section services-section">
         <div class="container">
             <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">Soluciones integrales llave en mano</p>
+            
             <div class="services-grid">
                 {% for servicio in servicios %}
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-{{ servicio.icono }}"></i>
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-{{ servicio.icono }}"></i>
+                        </div>
+                        <h3>{{ servicio.titulo }}</h3>
                     </div>
-                    <h3>{{ servicio.titulo }}</h3>
-                    <p>{{ servicio.descripcion }}</p>
+                    
+                    <p class="service-description">{{ servicio.descripcion }}</p>
+                    
+                    <div class="service-details">
+                        <h4>Incluye:</h4>
+                        <ul class="details-list">
+                            {% for detalle in servicio.detalles %}
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                {{ detalle }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                 </div>
                 {% endfor %}
             </div>
