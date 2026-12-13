@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gang Lian - Minería y Recursos Naturales</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navegación Horizontal Principal -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-logo">
+                    <img src="{{ url_for('static', filename='logo.png') }}" alt="Gang Lian Logo">
+                </div>
+                
+                <button class="menu-toggle-mobile" id="menuToggleMobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="navbar-menu">
+                    <li><a href="#inicio" class="navbar-link">Inicio</a></li>
+                    <li class="navbar-item-dropdown">
+                        <a href="#productos" class="navbar-link navbar-dropdown-toggle">
+                            Catálogo
+                            <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="navbar-dropdown">
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Escritorio Regulable</div>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#productos">En Altura</a></li>
+                                    <li><a href="#productos">En Altura para Hogar</a></li>
+                                    <li><a href="#productos">En Altura para Oficina</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Sistema para Sala</div>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#productos">Sistema para Conferencias</a></li>
+                                    <li><a href="#productos">Pod de Reunión</a></li>
+                                    <li><a href="#productos">Soporte Móvil para TV</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <div class="dropdown-title">Componentes</div>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#productos">Cama Regulable en Altura</a></li>
+                                    <li><a href="#productos">Brazo para Monitor</a></li>
+                                    <li><a href="#productos">Accesorios</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#servicios" class="navbar-link">Servicios</a></li>
+                    <li><a href="#nosotros" class="navbar-link">Nosotros</a></li>
+                    <li><a href="#contacto" class="navbar-link">Contacto</a></li>
+                </ul>
+                
+                <div class="navbar-cta">
+                    <a href="#contacto" class="btn-contact">
+                        <i class="fas fa-phone"></i> Contactar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Página Principal FULLSCREEN -->
+    <section class="hero-fullscreen" id="inicio">
+        <div class="hero-fullscreen-image hero-carousel" style="background-image: url('{{ url_for('static', filename='f1.jpg') }}');"></div>
+        
+        <!-- Controles del Carousel -->
+        <div class="hero-carousel-controls">
+            <button class="carousel-btn carousel-btn-prev" title="Imagen anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="carousel-indicators">
+                <button class="carousel-dot active" data-slide="0"></button>
+                <button class="carousel-dot" data-slide="1"></button>
+                <button class="carousel-dot" data-slide="2"></button>
+                <button class="carousel-dot" data-slide="3"></button>
+            </div>
+            <button class="carousel-btn carousel-btn-next" title="Imagen siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="hero-fullscreen-content">
+            <div class="catalog-label">CATÁLOGO 2027</div>
+            <h1 class="hero-title">Soluciones Integrales en Minería</h1>
+            <p class="hero-subtitle">{{ empresa.descripcion }}</p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn-primary">
+                    Ver Catálogo
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#contacto" class="btn-secondary">
+                    Solicitar Cotización
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Productos Destacados -->
+    <section id="productos-destacados" class="section products-featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Productos Destacados</h2>
+                <p class="section-subtitle">Nuestras soluciones más populares</p>
+            </div>
+
+            <div class="products-featured-grid">
+                {% for producto in productos %}
+                <article class="product-featured-card">
+                    <!-- Header del Producto -->
+                    <div class="product-header">
+                        <div class="product-info">
+                            <h3 class="product-title">{{ producto.nombre }}</h3>
+                            <div class="product-code">{{ producto.codigo }}</div>
+                        </div>
+                        <div class="page-badge">{{ producto.pagina }}</div>
+                    </div>
+
+                    <!-- Modelo -->
+                    <div class="product-modelo">
+                        <span class="model-label">{{ producto.modelo }}</span>
+                    </div>
+
+                    <!-- Características -->
+                    <div class="product-features">
+                        <h4 class="features-title">Características Principales</h4>
+                        <ul class="features-list">
+                            {% for caracteristica in producto.caracteristicas %}
+                            <li>{{ caracteristica }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Especificaciones -->
+                    <div class="product-specs">
+                        <h4 class="specs-title">Especificaciones</h4>
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <span class="spec-label">Capacidad</span>
+                                <span class="spec-value">{{ producto.especificaciones.capacidad }}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Rango de Altura</span>
+                                <span class="spec-value">{{ producto.especificaciones.altura }}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Recorrido</span>
+                                <span class="spec-value">{{ producto.especificaciones.recorrido }}</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Velocidad</span>
+                                <span class="spec-value">{{ producto.especificaciones.velocidad }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colores -->
+                    <div class="product-colors">
+                        <h4 class="colors-title">Colores Disponibles</h4>
+                        <div class="colors-list">
+                            {% for color in producto.especificaciones.colores %}
+                            <span class="color-badge">{{ color }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="product-cta">
+                        <a href="#contacto" class="btn-product">
+                            Solicitar Información
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Productos -->
+    <section id="productos" class="section catalog-section" style="background-image: url('{{ url_for('static', filename='f2.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="catalog-overlay"></div>
+        <div class="container">
+            <div class="catalog-header">
+                <h2 class="section-title">Nuestro Catálogo</h2>
+                <p class="catalog-subtitle">Explora nuestras soluciones integrales</p>
+            </div>
+
+            <!-- Tabs de Categorías -->
+            <div class="catalog-tabs">
+                <button class="catalog-tab active" data-category="escritorio">
+                    <i class="fas fa-chair"></i> Escritorio Regulable
+                </button>
+                <button class="catalog-tab" data-category="sala">
+                    <i class="fas fa-tv"></i> Sistema para Sala
+                </button>
+                <button class="catalog-tab" data-category="componentes">
+                    <i class="fas fa-wrench"></i> Componentes
+                </button>
+            </div>
+
+            <!-- Contenido de Categorías -->
+            
+            <!-- Escritorio Regulable -->
+            <div class="catalog-content active" data-category="escritorio">
+                <h3 class="category-title">Escritorio Regulable</h3>
+                <div class="category-grid">
+                    <div class="category-item">
+                        <h4>En Altura</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">ET172-HD</span><span class="page-number">04</span></li>
+                            <li><span class="product-code">ET227(IB)-HD</span><span class="page-number">05</span></li>
+                            <li><span class="product-code">ET221(BL)-WX</span><span class="page-number">06</span></li>
+                            <li><span class="product-code">ET11IQ</span><span class="page-number">07</span></li>
+                            <li><span class="product-code">ET227Q-MAX</span><span class="page-number">08</span></li>
+                        </ul>
+                    </div>
+                    <div class="category-item">
+                        <h4>En Altura para Hogar</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">ET156W-C-KZ</span><span class="page-number">10</span></li>
+                            <li><span class="product-code">EHD210</span><span class="page-number">12</span></li>
+                            <li><span class="product-code">GET156-14070</span><span class="page-number">13</span></li>
+                            <li><span class="product-code">GET223/GET223PRO</span><span class="page-number">14</span></li>
+                        </ul>
+                    </div>
+                    <div class="category-item">
+                        <h4>En Altura para Oficina</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">ET223(IB)</span><span class="page-number">16</span></li>
+                            <li><span class="product-code">ET223H-WS</span><span class="page-number">17</span></li>
+                            <li><span class="product-code">ET023Y</span><span class="page-number">18</span></li>
+                            <li><span class="product-code">ET223T(IB)</span><span class="page-number">19</span></li>
+                            <li><span class="product-code">EHD301/EHD302</span><span class="page-number">20</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistema para Sala -->
+            <div class="catalog-content" data-category="sala">
+                <h3 class="category-title">Sistema para Sala</h3>
+                <div class="category-grid">
+                    <div class="category-item">
+                        <h4>Sistema para Conferencias</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">MTS110/MTS110E</span><span class="page-number">26</span></li>
+                            <li><span class="product-code">EMW103</span><span class="page-number">27</span></li>
+                        </ul>
+                    </div>
+                    <div class="category-item">
+                        <h4>Pod de Reunión</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">MPD14-EWT</span><span class="page-number">29</span></li>
+                            <li><span class="product-code">MPD214-MAX</span><span class="page-number">30</span></li>
+                            <li><span class="product-code">SPD404</span><span class="page-number">31</span></li>
+                        </ul>
+                    </div>
+                    <div class="category-item">
+                        <h4>Soporte Móvil para TV</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">MTS110/MTS110E</span><span class="page-number">26</span></li>
+                            <li><span class="product-code">EMW103</span><span class="page-number">27</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Componentes -->
+            <div class="catalog-content" data-category="componentes">
+                <h3 class="category-title">Componentes</h3>
+                <div class="category-grid">
+                    <div class="category-item">
+                        <h4>Cama Regulable en Altura</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">MT035-ZD</span><span class="page-number">33</span></li>
+                            <li><span class="product-code">MT030</span><span class="page-number">34</span></li>
+                            <li><span class="product-code">MT033</span><span class="page-number">35</span></li>
+                            <li><span class="product-code">ET035</span><span class="page-number">36</span></li>
+                        </ul>
+                    </div>
+                    <div class="category-item">
+                        <h4>Brazo para Monitor</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">DLB991 Series</span><span class="page-number">38</span></li>
+                            <li><span class="product-code">DLB992 Series</span><span class="page-number">39</span></li>
+                            <li><span class="product-code">VNDLB502 Series</span><span class="page-number">40</span></li>
+                            <li><span class="product-code">DLB851 Series</span><span class="page-number">40</span></li>
+                            <li><span class="product-code">DLB661/DLB663 Series</span><span class="page-number">41</span></li>
+                        </ul>
+                    </div>
+                    <div class="category-item">
+                        <h4>Accesorios</h4>
+                        <ul class="product-list">
+                            <li><span class="product-code">ACC001</span><span class="page-number">42</span></li>
+                            <li><span class="product-code">ACC002</span><span class="page-number">43</span></li>
+                            <li><span class="product-code">ACC003</span><span class="page-number">44</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="section services-section">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                {% for servicio in servicios %}
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-{{ servicio.icono }}"></i>
+                    </div>
+                    <h3>{{ servicio.titulo }}</h3>
+                    <p>{{ servicio.descripcion }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section id="nosotros" class="section about-section">
+        <div class="container">
+            <h2 class="section-title">Sobre Gang Lian</h2>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Quiénes Somos</h3>
+                    <p>Gang Lian Mining Group SAC es una empresa líder en el sector minero peruano, dedicada a la extracción, procesamiento y comercialización de minerales de alta calidad.</p>
+                    <p>Con un equipo de profesionales altamente capacitados y tecnología de punta, nos comprometemos a mantener los más altos estándares de calidad y seguridad.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <span>Certificaciones Internacionales</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <span>Prácticas Sostenibles</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>Equipo Experto</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-cogs"></i>
+                            <span>Tecnología Moderna</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">{{ empresa.años_experiencia }}+</div>
+                        <div class="stat-name">Años Experiencia</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">{{ empresa.empleados }}+</div>
+                        <div class="stat-name">Empleados</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">{{ empresa.clientes }}+</div>
+                        <div class="stat-name">Clientes</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-name">Satisfacción</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-box">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Ubicación</h4>
+                        <p>{{ empresa.ubicacion }}</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-phone"></i>
+                        <h4>Teléfono</h4>
+                        <p>{{ empresa.telefono }}</p>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>{{ empresa.email }}</p>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <input type="text" id="nombre" placeholder="Nombre Completo" required>
+                    <input type="email" id="email" placeholder="Correo Electrónico" required>
+                    <input type="text" id="asunto" placeholder="Asunto" required>
+                    <textarea id="mensaje" placeholder="Tu Mensaje" rows="6" required></textarea>
+                    <button type="submit" class="btn-primary">Enviar Mensaje</button>
+                    <div id="mensajeRespuesta"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/{{ empresa.telefono | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}" class="whatsapp-button" target="_blank" title="Contactar por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Gang Lian</h4>
+                    <p>Mining Group SAC</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Catálogo</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gang Lian Mining Group SAC. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
