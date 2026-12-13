@@ -29,7 +29,7 @@ EMPRESA_INFO = {
     'nombre': 'Gang Lian',
     'subtitulo': 'Mining Group SAC',
     'descripcion': 'Líderes en soluciones integrales de office con más de 16 años de experiencia',
-    'telefono': '+51 (1) 2345-6789',
+    'telefono': '+51 974 864 315',
     'email': 'info@ganglian.com.pe',
     'ubicacion': 'Lima, Perú',
     'años_experiencia': 16,
