@@ -19,8 +19,12 @@ function updateCarousel(slideIndex) {
     carouselDots.forEach(dot => dot.classList.remove('active'));
     
     // Agregar clase active al slide actual
-    heroCarouselSlides[currentSlide].classList.add('active');
-    carouselDots[currentSlide].classList.add('active');
+    if (heroCarouselSlides[currentSlide]) {
+        heroCarouselSlides[currentSlide].classList.add('active');
+    }
+    if (carouselDots[currentSlide]) {
+        carouselDots[currentSlide].classList.add('active');
+    }
     
     // Reiniciar auto-slide
     clearTimeout(autoSlideTimer);
@@ -30,49 +34,43 @@ function updateCarousel(slideIndex) {
 function startAutoSlide() {
     autoSlideTimer = setTimeout(() => {
         updateCarousel(currentSlide + 1);
-    }, 6000);
+    }, 5000);
 }
 
-// Event listeners para botones
-const prevBtn = document.querySelector('.carousel-btn-prev');
-const nextBtn = document.querySelector('.carousel-btn-next');
+// Esperar a que el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
+    // Inicializar con el primer slide activo
+    if (heroCarouselSlides.length > 0) {
+        heroCarouselSlides[0].classList.add('active');
+        if (carouselDots[0]) {
+            carouselDots[0].classList.add('active');
+        }
+    }
 
-if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-        updateCarousel(currentSlide - 1);
+    // Event listeners para puntos
+    carouselDots.forEach((dot, index) => {
+        dot.addEventListener('click', (e) => {
+            e.preventDefault();
+            updateCarousel(index);
+        });
     });
-}
 
-if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-        updateCarousel(currentSlide + 1);
-    });
-}
+    // Iniciar auto-slide
+    startAutoSlide();
 
-// Event listeners para puntos
-carouselDots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-        updateCarousel(index);
-    });
+    // Pausar auto-slide cuando se interactúa
+    const controls = document.querySelector('.hero-carousel-controls');
+    if (controls) {
+        controls.addEventListener('mouseenter', () => {
+            clearTimeout(autoSlideTimer);
+        });
+
+        // Reanudar auto-slide cuando se sale del área
+        controls.addEventListener('mouseleave', () => {
+            startAutoSlide();
+        });
+    }
 });
-
-// Iniciar auto-slide
-startAutoSlide();
-
-// Pausar auto-slide cuando se interactúa
-const controls = document.querySelector('.hero-carousel-controls');
-if (controls) {
-    controls.addEventListener('mouseenter', () => {
-        clearTimeout(autoSlideTimer);
-    });
-
-    // Reanudar auto-slide cuando se sale del área
-    controls.addEventListener('mouseleave', () => {
-        startAutoSlide();
-    });
-}
-
-console.log('Carousel mejorado inicializado');
 
 // ========== CATÁLOGO TABS ==========
 

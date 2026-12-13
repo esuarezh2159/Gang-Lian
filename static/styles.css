@@ -38,9 +38,9 @@ body {
 .navbar {
     position: sticky;
     top: 0;
-    background: linear-gradient(180deg, rgba(26, 58, 82, 0.7) 0%, rgba(26, 58, 82, 0.6) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
     backdrop-filter: blur(20px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     z-index: 1000;
     border-bottom: none;
     transition: all 0.3s ease;
@@ -78,7 +78,7 @@ body {
     align-items: center;
     gap: 10px;
     font-weight: bold;
-    color: var(--white);
+    color: var(--secondary);
     text-decoration: none;
     min-width: auto;
     flex-shrink: 0;
@@ -95,7 +95,7 @@ body {
 }
 
 .navbar-logo img {
-    height: 50px;
+    height: 70px;
     width: auto;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
     transition: all 0.3s ease;
@@ -118,7 +118,7 @@ body {
 .navbar-link {
     display: block;
     padding: 12px 16px;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text);
     text-decoration: none;
     font-weight: 600;
     transition: all 0.3s ease;
@@ -130,10 +130,10 @@ body {
 }
 
 .navbar-link:hover {
-    color: var(--white);
-    border-bottom-color: var(--accent);
-    background: rgba(255, 255, 255, 0.1);
-    padding-bottom: 12px;
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: rgba(196, 30, 58, 0.08);
+    padding-bottom: 9px;
 }
 
 .navbar-dropdown-toggle i {
@@ -322,6 +322,7 @@ body {
     height: 100%;
     background: linear-gradient(135deg, rgba(26, 58, 82, 0.6) 0%, rgba(196, 30, 58, 0.4) 100%);
     z-index: 2;
+    pointer-events: none;
 }
 
 .hero-content-wrapper {
@@ -333,12 +334,14 @@ body {
     width: 100%;
     height: 100%;
     padding: 0 60px;
+    pointer-events: none;
 }
 
 .hero-content {
     max-width: 700px;
     color: var(--white);
     animation: slideInUp 0.8s ease-out;
+    pointer-events: auto;
 }
 
 @keyframes slideInUp {
@@ -435,6 +438,7 @@ body {
     cursor: pointer;
     letter-spacing: 0.5px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
 }
 
 .btn-hero-primary {
@@ -466,48 +470,32 @@ body {
 /* ========== CAROUSEL CONTROLS ========== */
 
 .hero-carousel-controls {
-    position: absolute;
-    bottom: 40px;
+    position: fixed;
+    bottom: 100px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 20;
     display: flex;
     align-items: center;
-    gap: 25px;
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(15px);
-    padding: 18px 32px;
-    border-radius: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.carousel-btn {
-    background: rgba(255, 255, 255, 0.25);
-    border: none;
-    color: var(--white);
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
-    transition: all 0.3s ease;
-}
-
-.carousel-btn:hover {
-    background: rgba(255, 255, 255, 0.5);
-    transform: scale(1.15);
-}
-
-.carousel-btn:active {
-    transform: scale(0.95);
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 12px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    pointer-events: auto;
+    width: fit-content;
+    height: fit-content;
 }
 
 .carousel-indicators {
     display: flex;
     gap: 12px;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
 }
 
 .carousel-dot {
@@ -515,25 +503,33 @@ body {
     height: 10px;
     border-radius: 50%;
     border: none;
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.5);
     cursor: pointer;
     transition: all 0.3s ease;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    pointer-events: auto;
+    display: inline-block;
+    min-width: 10px;
+    min-height: 10px;
 }
 
 .carousel-dot:hover {
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.2);
 }
 
 .carousel-dot.active {
     background: var(--white);
     width: 32px;
-    border-radius: 5px;
+    border-radius: 6px;
 }
 
 /* ========== SCROLL INDICATOR ========== */
 
 .scroll-indicator {
-    position: absolute;
+    position: fixed;
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
@@ -546,6 +542,7 @@ body {
     font-size: 0.9rem;
     font-weight: 600;
     animation: bounce 2s infinite;
+    pointer-events: none;
 }
 
 .scroll-indicator i {
