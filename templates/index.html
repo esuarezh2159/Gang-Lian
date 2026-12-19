@@ -78,7 +78,7 @@
         <div class="hero-footnote"><span class="footnote-line"></span> INGENIERÍA PARA EL TRABAJO DE HOY</div>
       </div>
       <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" id="heroCarousel" style="position: relative;">
-        <img id="heroImage" src="{{ hero_images[0].url if hero_images else 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=90' }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;">
+        <img id="heroImage" src="{{ hero_images[0].url if hero_images else url_for('static', filename='no-image.svg') }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;">
         <div class="visual-overlay"></div>
         <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
         <div class="hero-mark">GL<span>.</span></div>
@@ -548,7 +548,7 @@
         // Configurar contenido
         modalTitle.textContent = producto.name || producto.nombre;
         modalDescription.textContent = producto.description || producto.descripcion || 'Producto de alta calidad';
-        currentProductImages = producto.images || producto.imagenes || [producto.image || 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85'];
+        currentProductImages = producto.images || producto.imagenes || [producto.image || "{{ url_for('static', filename='no-image.svg') }}"];
         currentImageIndex = 0;
         
         // Mostrar primera imagen
@@ -568,7 +568,7 @@
         
         modalTitle.textContent = productName;
         modalDescription.textContent = description;
-        currentProductImages = images && images.length > 0 ? images : ['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85'];
+        currentProductImages = images && images.length > 0 ? images : ["{{ url_for('static', filename='no-image.svg') }}"];
         currentImageIndex = 0;
         
         modalImage.src = currentProductImages[0];
