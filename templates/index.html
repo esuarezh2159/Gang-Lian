@@ -189,7 +189,7 @@
       <div class="product-grid" style="margin-bottom: 30px;">
         {% for producto in latest_products %}
         <article class="product-card" style="cursor: pointer; transition: all .3s ease;">
-          <div class="product-image" style="position: relative; overflow: hidden; cursor: pointer;" onclick="openProductModal(event, '{{ producto.id }}', '{{ producto.name }}', `{{ producto.description.replace('`', '\\`') }}`, {{ producto.images | tojson }}, generateWhatsAppUrl('{{ producto.name }}', `{{ producto.description.replace('`', '\\`') }}`))">>
+          <div class="product-image" style="position: relative; overflow: hidden; cursor: pointer;" onclick="openProductModalFromElement(this)">
             <img src="{{ producto.image }}" alt="{{ producto.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&#34;width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 14px;&#34;>[Imagen del producto]</div>';">
             <span class="product-label">{{ producto.label }}</span>
             <span class="image-arrow" aria-hidden="true">↗</span>
@@ -198,10 +198,13 @@
             <div class="product-category">{{ producto.id }}</div>
             <h3 onclick="event.stopPropagation()">{{ producto.name }}</h3>
             <p style="max-height: 100px; overflow: hidden; text-overflow: ellipsis;">{{ producto.description.split('Descripción:')[1].split('Características')[0] if 'Descripción:' in producto.description else 'Producto de alta calidad' }}</p>
-            <a class="whatsapp-link" href="javascript:void(0);" onclick="window.open(generateWhatsAppUrl('{{ producto.name }}', `{{ producto.description.replace('`', '\\`') }}`), '_blank'); event.stopPropagation(); return false;">
+            <a class="whatsapp-link" href="javascript:void(0);" onclick="const article = this.closest('article'); const script = article.querySelector('script[data-product]'); const prod = JSON.parse(script.textContent); const url = generateWhatsAppUrl(prod.name, prod.description); window.open(url, '_blank'); event.stopPropagation(); return false;">
               <span class="whatsapp-icon" aria-hidden="true">◉</span> Más información <span class="whatsapp-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
+          <script type="application/json" data-product>
+            {{ producto | tojson }}
+          </script>
         </article>
         {% endfor %}
       </div>
@@ -523,7 +526,7 @@
     }
 
     // Función para abrir modal de producto
-    function openProductModal(event, productId, productName, description, images, whatsappUrl) {
+    function openProductModal(event, productData) {
       event.stopPropagation();
       event.preventDefault();
       
@@ -533,21 +536,67 @@
       const modalImage = document.getElementById('modalImage');
       const modalWhatsApp = document.getElementById('modalWhatsApp');
       
-      // Configurar contenido
-      modalTitle.textContent = productName;
-      modalDescription.textContent = description;
-      currentProductImages = images && images.length > 0 ? images : ['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85'];
-      currentImageIndex = 0;
-      
-      // Mostrar primera imagen
-      modalImage.src = currentProductImages[0];
-      
-      // Configurar botón WhatsApp
-      modalWhatsApp.href = whatsappUrl;
+      // Si productData es un objeto producto (versión nueva)
+      if (typeof productData === 'object' && productData !== null) {
+        const producto = productData;
+        
+        // Configurar contenido
+        modalTitle.textContent = producto.name || producto.nombre;
+        modalDescription.textContent = producto.description || producto.descripcion || 'Producto de alta calidad';
+        currentProductImages = producto.images || producto.imagenes || [producto.image || 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85'];
+        currentImageIndex = 0;
+        
+        // Mostrar primera imagen
+        modalImage.src = currentProductImages[0];
+        
+        // Configurar botón WhatsApp
+        const whatsappUrl = generateWhatsAppUrl(producto.name || producto.nombre, producto.description || producto.descripcion);
+        modalWhatsApp.href = whatsappUrl;
+      } else {
+        // Fallback para versión antigua (en caso de que se llame con múltiples parámetros)
+        // Estos serían los parámetros restantes: productId, productName, description, images, whatsappUrl
+        const productId = productData;
+        const productName = arguments[2];
+        const description = arguments[3];
+        const images = arguments[4];
+        const whatsappUrl = arguments[5];
+        
+        modalTitle.textContent = productName;
+        modalDescription.textContent = description;
+        currentProductImages = images && images.length > 0 ? images : ['https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85'];
+        currentImageIndex = 0;
+        
+        modalImage.src = currentProductImages[0];
+        modalWhatsApp.href = whatsappUrl;
+      }
       
       // Mostrar modal
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
+    }
+
+    // Función para abrir modal desde elemento (con JSON incrustado)
+    function openProductModalFromElement(imageElement) {
+      // Obtener el contenedor del artículo
+      const article = imageElement.closest('article');
+      if (!article) return;
+      
+      // Buscar el script con data-product
+      const productScript = article.querySelector('script[data-product]');
+      if (!productScript) return;
+      
+      try {
+        // Parsear el JSON del producto
+        const productData = JSON.parse(productScript.textContent);
+        
+        // Crear un evento sintético
+        const event = new Event('click', { bubbles: true });
+        
+        // Llamar a openProductModal con el objeto product
+        openProductModal(event, productData);
+      } catch (error) {
+        console.error('Error parsing product data:', error);
+      }
     }
 
     // Función para cerrar modal de producto
