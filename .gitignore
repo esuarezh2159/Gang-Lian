@@ -1,9 +1,16 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+env/
+venv/
+ENV/
 build/
 develop-eggs/
 dist/
@@ -23,11 +30,13 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Virtual Environment
+# Virtual environments
+.venv
+env/
 venv/
 ENV/
-env/
-.venv
+env.bak/
+venv.bak/
 
 # IDE
 .vscode/
@@ -37,11 +46,7 @@ env/
 *~
 .DS_Store
 
-# Flask
-instance/
-.webassets-cache
-
-# Environment variables
+# Environment
 .env
 .env.local
 .env.*.local
@@ -50,10 +55,40 @@ instance/
 *.log
 logs/
 
-# OS
-Thumbs.db
-.DS_Store
+# PythonAnywhere
+.pa_app_config.py
 
-# Compilados
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
 *.pyc
-*.pyo
+.pytest_cache/
+htmlcov/
+/
+__pycache__/
+*.py[cod]
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

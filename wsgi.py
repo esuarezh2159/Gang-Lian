@@ -1,14 +1,18 @@
-# WSGI entry point for PythonAnywhere
+"""
+WSGI configuration para PythonAnywhere.
+Este archivo es necesario para que PythonAnywhere pueda servir la aplicación Flask.
+"""
 import sys
-import os
+from pathlib import Path
 
-# Añadir la ruta del proyecto al path de Python
-path = '/home/GANGLIANMMC/Gang-Lian'
-if path not in sys.path:
-    sys.path.append(path)
+# Agregar el directorio del proyecto al path de Python
+project_dir = Path(__file__).parent.absolute()
+sys.path.insert(0, str(project_dir))
 
-# Importar la aplicación Flask
 from app import app
 
-# La aplicación WSGI
+# PythonAnywhere busca una variable llamada 'application'
 application = app
+
+if __name__ == "__main__":
+    app.run()

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111719">
+  <meta name="description" content="Detalles del producto {{ producto.name }} - Gang Lian">
+  <title>{{ producto.name }} — Gang Lian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    * {
+      font-family: 'DM Sans', sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: 'Manrope', sans-serif;
+    }
+    .product-detail-wrapper {
+      background: var(--ink);
+      color: var(--paper);
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="product-detail-wrapper">
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="/" aria-label="Gang Lian, inicio">
+        <img src="{{ url_for('static', filename='gang-lian-logo.png') }}" alt="Emblema de Gang Lian">
+        <span class="brand-copy">
+          <strong>GANG LIAN</strong>
+          <small>Equipamiento Inteligente</small>
+        </span>
+      </a>
+      
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="/#soluciones" class="nav-link">
+          <span class="nav-label">Soluciones</span>
+          <span class="nav-arrow">→</span>
+        </a>
+        <a href="/#catalogo" class="nav-link">
+          <span class="nav-label">Catálogo</span>
+          <span class="nav-arrow">→</span>
+        </a>
+        <a href="/#nosotros" class="nav-link">
+          <span class="nav-label">Nosotros</span>
+          <span class="nav-arrow">→</span>
+        </a>
+      </nav>
+      
+      <a class="header-cta" href="{{ whatsapp_url(producto.name) }}" target="_blank" rel="noopener noreferrer">
+        <span>Hablemos</span>
+        <span class="cta-arrow">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section" style="padding: 20px 7.2%; border-bottom: 1px solid rgba(240,242,239,.13);">
+      <a href="/" style="color: #89aeb1; font-size: 13px;">Inicio</a>
+      <span style="color: #9ba6a4; margin: 0 8px;">/</span>
+      <a href="/#catalogo" style="color: #89aeb1; font-size: 13px;">Catálogo</a>
+      <span style="color: #9ba6a4; margin: 0 8px;">/</span>
+      {% if categoria_nombre %}<a href="/" style="color: #89aeb1; font-size: 13px;">{{ categoria_nombre }}</a><span style="color: #9ba6a4; margin: 0 8px;">/</span>{% endif %}
+      <span style="color: var(--paper); font-size: 13px;">{{ producto.name }}</span>
+    </div>
+
+    <!-- Producto Principal -->
+    <section class="product-section" style="padding: 80px 7.2%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+      
+      <!-- Imagen -->
+      <div class="product-visual" style="position: relative;">
+        {% if producto.image.startswith('http') %}
+          <img src="{{ producto.image }}" alt="{{ producto.name }}" style="width: 100%; height: auto; border-radius: 8px; object-fit: cover;">
+        {% else %}
+          <div style="width: 100%; height: 600px; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 18px;">
+            [Imagen del producto]
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Información -->
+      <div class="product-info-section">
+        <span style="color: #89aeb1; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;">{{ producto.id }}</span>
+        <h1 style="font-family: 'Manrope', sans-serif; font-size: clamp(36px, 5vw, 56px); margin: 20px 0 30px; line-height: 1.2; letter-spacing: -.06em;">{{ producto.name }}</h1>
+        
+        <!-- Descripción -->
+        <div style="color: #9ba6a4; font-size: 15px; line-height: 1.9; margin-bottom: 40px; white-space: pre-wrap;">{{ producto.description }}</div>
+
+        <!-- CTA -->
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <a class="button button-primary" href="{{ whatsapp_url(producto.name) }}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+            Consultar disponibilidad <span>↗</span>
+          </a>
+          <a class="button button-outline" href="/#catalogo" style="text-decoration: none;">
+            Ver más productos <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Back to Catalog -->
+    <section style="padding: 60px 7.2%; text-align: center; border-top: 1px solid rgba(240,242,239,.13);">
+      <a href="/#catalogo" class="text-link" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+        <span>← Volver al catálogo</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="/">GANG LIAN<span>®</span></a>
+    <span>Espacios que elevan tu trabajo.</span>
+    <span>© 2026 Gang Lian Mining Group SAC</span>
+  </footer>
+</body>
+</html>

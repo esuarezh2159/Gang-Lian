@@ -1,217 +1,296 @@
-from flask import Flask, render_template, request, jsonify
-from flask_mail import Mail, Message
 import os
-from dotenv import load_dotenv
+from urllib.parse import quote
+from pathlib import Path
+from flask import Flask, render_template, request, send_file
 
-# Cargar variables de entorno
-load_dotenv()
+# Configurar Flask para servir assets estáticos desde la carpeta 'static'
+app = Flask(__name__, static_folder='static', static_url_path='/static')
 
-app = Flask(__name__)
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'your-secret-key-here')
-
-# Configuración de email (opcional)
-app.config['MAIL_SERVER'] = os.environ.get('MAIL_SERVER', 'smtp.gmail.com')
-app.config['MAIL_PORT'] = int(os.environ.get('MAIL_PORT', 587))
-app.config['MAIL_USE_TLS'] = os.environ.get('MAIL_USE_TLS', True)
-app.config['MAIL_USERNAME'] = os.environ.get('MAIL_USERNAME', 'tu_email@gmail.com')
-app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD', 'tu_contraseña')
-
-# Configuración de seguridad para producción
-if not app.debug:
-    app.config['SESSION_COOKIE_SECURE'] = True
-    app.config['SESSION_COOKIE_HTTPONLY'] = True
-    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-
-mail = Mail(app)
-
-# Datos de la empresa
-EMPRESA_INFO = {
-    'nombre': 'Gang Lian',
-    'subtitulo': 'Mining Group SAC',
-    'descripcion': 'Líderes en soluciones integrales de office con más de 16 años de experiencia',
-    'telefono': '+51 974 864 315',
-    'email': 'info@ganglian.com.pe',
-    'ubicacion': 'Lima, Perú',
-    'años_experiencia': 16,
-    'empleados': 500,
-    'clientes': 50,
-    'fundacion': 2008,
-}
-
-SERVICIOS = [
-    {
-        'titulo': 'Servicio de Diseño',
-        'descripcion': 'Diseño integral personalizado de espacios y soluciones de office. Nuestro equipo especializado crea layouts optimizados adaptados a tus necesidades específicas, integrando ergonomía, funcionalidad y estética corporativa.',
-        'icono': 'pencil-ruler',
-        'detalles': [
-            'Consultoría de espacios',
-            'Diseño 3D personalizado',
-            'Análisis de flujo de trabajo',
-            'Propuestas personalizadas'
-        ]
-    },
-    {
-        'titulo': 'Servicio de Fabricación',
-        'descripcion': 'Fabricación a medida de mobiliario y componentes con estándares de calidad internacional. Utilizamos materiales premium y tecnología de punta en nuestros talleres para garantizar productos duraderos y funcionales.',
-        'icono': 'wrench',
-        'detalles': [
-            'Fabricación personalizada',
-            'Control de calidad riguroso',
-            'Producción eficiente',
-            'Acabados premium'
-        ]
-    },
-    {
-        'titulo': 'Servicio de Distribución y Entrega',
-        'descripcion': 'Logística completa y distribución confiable a nivel nacional e internacional. Manejamos desde el almacenaje hasta la entrega con tracking en tiempo real y manejo especializado de equipos sensibles.',
-        'icono': 'truck',
-        'detalles': [
-            'Logística nacional e internacional',
-            'Tracking en tiempo real',
-            'Manejo especializado',
-            'Entregas puntuales'
-        ]
-    },
-    {
-        'titulo': 'Servicio de Instalación',
-        'descripcion': 'Instalación profesional en obra por equipo especializado. Garantizamos montaje correcto, ajustes finales y verificación de funcionamiento de todos los sistemas para operación óptima desde el día 1.',
-        'icono': 'tools',
-        'detalles': [
-            'Equipo especializado en sitio',
-            'Montaje profesional',
-            'Verificación de funcionamiento',
-            'Capacitación de usuarios'
-        ]
-    },
-    {
-        'titulo': 'Servicio de Mantenimiento y Reparación',
-        'descripcion': 'Mantenimiento preventivo y reparación garantizada para prolongar la vida útil de equipos. Ofrecemos planes de mantenimiento personalizado y servicio técnico rápido ante cualquier inconveniente.',
-        'icono': 'hammer',
-        'detalles': [
-            'Mantenimiento preventivo',
-            'Reparaciones especializadas',
-            'Reemplazo de componentes',
-            'Garantía extendida'
-        ]
-    },
-    {
-        'titulo': 'Servicio Posventa',
-        'descripcion': 'Soporte integral después de la venta con garantía completa. Nuestro equipo está disponible para resolver dudas, realizar ajustes y ofrecer asesoramiento técnico continuo durante toda la vida útil del producto.',
-        'icono': 'headset',
-        'detalles': [
-            'Soporte técnico 24/7',
-            'Atención al cliente dedicada',
-            'Garantía extendida disponible',
-            'Asesoramiento continuo'
-        ]
+# Registrar carpeta adicional para hero images
+@app.route('/static/hero-images/<filename>')
+def serve_hero_image(filename):
+    """Sirve imágenes del carrusel hero desde public/hero-images"""
+    from flask import send_file
+    file_path = Path(__file__).parent / 'public' / 'hero-images' / filename
+    
+    if not file_path.exists():
+        return "Imagen no encontrada", 404
+    
+    # Detectar MIME type
+    ext = file_path.suffix.lower()
+    mime_types = {
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.png': 'image/png',
+        '.gif': 'image/gif',
+        '.webp': 'image/webp',
     }
+    mime_type = mime_types.get(ext, 'image/jpeg')
+    
+    return send_file(file_path, mimetype=mime_type)
+
+# Ruta al catálogo
+CATALOGO_PATH = Path(__file__).parent / 'Catalogo'
+
+# Número de WhatsApp de la empresa
+WHATSAPP_NUMBER = "+51974864315"
+
+PRODUCTS = [
+    {
+        "name": "Plataforma elevadora inteligente GL-01",
+        "category": "Plataformas",
+        "description": "Convierte cualquier mesa en una estación de trabajo activa, cómoda y adaptable.",
+        "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+        "label": "MÁS VENDIDO",
+    },
+    {
+        "name": "Escritorio eléctrico Elevate Pro",
+        "category": "Escritorios",
+        "description": "Altura regulable con un movimiento. Diseñado para acompañar tu ritmo de trabajo.",
+        "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1000&q=85",
+        "label": "ERGONOMÍA",
+    },
+    {
+        "name": "Silla ergonómica Ergo Flex",
+        "category": "Sillas",
+        "description": "Soporte inteligente y comodidad duradera para largas jornadas de concentración.",
+        "image": "https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=1000&q=85",
+        "label": "CONFORT DIARIO",
+    },
+    {
+        "name": "Estación ejecutiva Workstation",
+        "category": "Oficina integral",
+        "description": "Una solución completa para crear espacios profesionales, ordenados y productivos.",
+        "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+        "label": "PROYECTOS",
+    },
 ]
 
-PRODUCTOS = [
-    {
-        'codigo': 'ET172-HD',
-        'nombre': 'Escritorio de Piso con Altura Regulable',
-        'modelo': 'Modelo de Entrada',
-        'descripcion': 'Escritorio regulable en altura para oficina o hogar con estructura robusta.',
-        'caracteristicas': [
-            'Un Solo Motor',
-            '2 Etapas',
-            'Columna Cilíndrica'
-        ],
-        'especificaciones': {
-            'capacidad': '154.3 lb / 70 kg',
-            'dimensiones': '(39.4"-63.0") x (19.7"-31.7") / (1000-1600) x (500-800) mm',
-            'altura': '27.9"-47.6" / 710-1210 mm',
-            'recorrido': '19.7" / 500 mm',
-            'velocidad': '20 mm/s',
-            'colores': ['Blanco + Blanco', 'Blanco + Roble', 'Negro + Veta Gris']
-        },
-        'pagina': '04'
-    },
-    {
-        'codigo': 'ET227(IB)-HD',
-        'nombre': 'Escritorio Regulable Rentable',
-        'modelo': 'Modelo de Entrada, Rentable',
-        'descripcion': 'Logra la funcionalidad ergonómica a un precio accesible.',
-        'caracteristicas': [
-            'Motor Silencioso',
-            '2 Etapas',
-            'Columna Reforzada'
-        ],
-        'especificaciones': {
-            'capacidad': '176.4 lb / 80 kg',
-            'dimensiones': '(39.4"-63.0") x (19.7"-31.7") / (1000-1600) x (500-800) mm',
-            'altura': '28.3"-47.2" / 720-1200 mm',
-            'recorrido': '19.7" / 500 mm',
-            'velocidad': '18 mm/s',
-            'colores': ['Blanco + Blanco', 'Negro + Gris', 'Roble + Blanco']
-        },
-        'pagina': '05'
-    },
-    {
-        'codigo': 'GET223/GET223PRO',
-        'nombre': 'Controlador de Mano Inteligente',
-        'modelo': 'Controlador Premium',
-        'descripcion': 'Operación con botones simples para ajuste de altura del escritorio.',
-        'caracteristicas': [
-            'Control Táctil',
-            'Memoria de Posiciones',
-            'Display Digital'
-        ],
-        'especificaciones': {
-            'capacidad': '154.3 lb / 70 kg',
-            'dimensiones': '(39.4"-63.0") x (19.7"-31.7") / (1000-1600) x (500-800) mm',
-            'altura': '27.9"-47.6" / 710-1210 mm',
-            'recorrido': '19.7" / 500 mm',
-            'velocidad': '20 mm/s',
-            'colores': ['Blanco + Blanco', 'Blanco + Roble', 'Negro + Veta Gris']
-        },
-        'pagina': '14'
+CATEGORIES = ["Todos", "Plataformas", "Escritorios", "Sillas", "Oficina integral"]
+
+
+def load_catalog_data():
+    """Carga dinámicamente todas las categorías y productos del catálogo"""
+    categories = {}
+    
+    if not CATALOGO_PATH.exists():
+        return categories
+    
+    # Iterar sobre cada categoría (carpetas principales en Catalogo/)
+    for category_folder in sorted(CATALOGO_PATH.iterdir()):
+        if not category_folder.is_dir():
+            continue
+        
+        category_name = category_folder.name.replace('_', ' ')
+        
+        # Leer descripción de la categoría (info.txt)
+        category_info_file = category_folder / 'info.txt'
+        category_desc = ""
+        if category_info_file.exists():
+            category_desc = category_info_file.read_text(encoding='utf-8')
+        
+        products = []
+        
+        # Iterar sobre cada producto dentro de la categoría
+        for product_folder in sorted(category_folder.iterdir()):
+            if not product_folder.is_dir() or product_folder.name.startswith('.'):
+                continue
+            
+            # Obtener ID y nombre del producto
+            folder_name = product_folder.name
+            parts = folder_name.split('-', 1)
+            if len(parts) < 2:
+                continue
+            
+            product_id = parts[0]
+            product_name = parts[1].replace('_', ' ')
+            
+            # Leer descripción del producto (info.txt)
+            info_file = product_folder / 'info.txt'
+            description = ""
+            if info_file.exists():
+                description = info_file.read_text(encoding='utf-8')
+            
+            # Buscar todas las imágenes del producto
+            images = []
+            for img_ext in ['jpg', 'jpeg', 'png', 'webp']:
+                img_files = sorted(product_folder.glob(f'imagen*.{img_ext}'))
+                for img_file in img_files:
+                    image_url = f"/catalogo/{category_folder.name}/{folder_name}/{img_file.name}"
+                    images.append(image_url)
+            
+            # Si no hay imágenes, usar imagen por defecto
+            if not images:
+                images = ["https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"]
+            
+            # Primera imagen es la principal
+            primary_image = images[0]
+            
+            products.append({
+                "id": product_id,
+                "name": product_name,
+                "folder": folder_name,
+                "category_folder": category_folder.name,
+                "description": description,
+                "image": primary_image,  # Primera imagen (thumbnail)
+                "images": images,  # Todas las imágenes (para modal/galería)
+                "label": "NUEVO",
+            })
+        
+        if products:  # Solo agregar categoría si tiene productos
+            categories[category_name] = {
+                "description": category_desc,
+                "products": products,
+                "folder": category_folder.name
+            }
+    
+    return categories
+
+
+def whatsapp_url(product_name, product_description=""):
+    """Genera URL de WhatsApp con mensaje mejorado del producto"""
+    # Crear mensaje personalizado
+    if product_description:
+        # Extraer características del descripción
+        description_text = product_description
+        if 'Descripción:' in description_text:
+            description_text = description_text.split('Descripción:')[1].split('Características')[0].strip()
+        
+        # Crear mensaje con características
+        message = f"¡Hola! Me interesa este producto:\n\n📦 *{product_name}*\n\n{description_text}\n\n¿Pueden ayudarme con más información?"
+    else:
+        # Mensaje simple
+        message = f"¡Hola! Me interesa recibir información sobre {product_name}. ¿Pueden ayudarme?"
+    
+    encoded_message = quote(message)
+    return f"https://wa.me/{WHATSAPP_NUMBER.replace('+', '')}?text={encoded_message}"
+
+
+def get_latest_products(catalog_data, limit=4):
+    """Obtiene los últimos N productos del catálogo (en orden de categoría y luego por producto)"""
+    all_products = []
+    
+    # Recolectar todos los productos de todas las categorías
+    for category_name, category_info in catalog_data.items():
+        for product in category_info.get('products', []):
+            all_products.append(product)
+    
+    # Retornar los últimos N productos
+    return all_products[-limit:] if len(all_products) > limit else all_products
+
+
+def load_company_info():
+    """Carga la información de la empresa desde company_info.txt"""
+    info_file = Path(__file__).parent / 'company_info.txt'
+    if not info_file.exists():
+        return {
+            'about': 'Información no disponible',
+            'culture': 'Información no disponible',
+            'advantages': 'Información no disponible'
+        }
+    
+    content = info_file.read_text(encoding='utf-8')
+    sections = content.split('---')
+    
+    # Procesar cada sección
+    result = {
+        'about': sections[0].strip() if len(sections) > 0 else '',
+        'culture': sections[1].strip() if len(sections) > 1 else '',
+        'advantages': sections[2].strip() if len(sections) > 2 else ''
     }
-]
+    
+    return result
 
-@app.route('/')
-def index():
-    return render_template('index.html', 
-                         empresa=EMPRESA_INFO,
-                         servicios=SERVICIOS,
-                         productos=PRODUCTOS)
 
-@app.route('/api/contacto', methods=['POST'])
-def enviar_contacto():
-    try:
-        datos = request.get_json()
-        nombre = datos.get('nombre')
-        email = datos.get('email')
-        asunto = datos.get('asunto')
-        mensaje = datos.get('mensaje')
-        
-        if not all([nombre, email, asunto, mensaje]):
-            return jsonify({'error': 'Todos los campos son requeridos'}), 400
-        
-        # Aquí puedes implementar el envío de email
-        # msg = Message(
-        #     subject=f"Nuevo contacto: {asunto}",
-        #     recipients=['info@ganglian.com.pe'],
-        #     body=f"De: {nombre} ({email})\n\n{mensaje}"
-        # )
-        # mail.send(msg)
-        
-        return jsonify({'success': True, 'mensaje': 'Mensaje enviado correctamente'}), 200
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
+def get_hero_carousel_images():
+    """Obtiene las imágenes del carrusel hero desde public/hero-images"""
+    hero_images_path = Path(__file__).parent / 'public' / 'hero-images'
+    
+    if not hero_images_path.exists():
+        return []
+    
+    # Obtener todas las imágenes (jpg, jpeg, png, webp)
+    images = []
+    for ext in ['jpg', 'jpeg', 'png', 'webp']:
+        image_files = sorted(hero_images_path.glob(f'*.{ext}'))
+        for image_file in image_files:
+            images.append({
+                'url': f"/static/hero-images/{image_file.name}",
+                'name': image_file.name
+            })
+    
+    return sorted(images, key=lambda x: x['name'])
 
-@app.route('/api/servicios')
-def get_servicios():
-    return jsonify(SERVICIOS)
 
-@app.route('/api/productos')
-def get_productos():
-    return jsonify(PRODUCTOS)
+@app.get("/")
+def home():
+    selected_category = request.args.get("categoria", "Todos")
+    search = request.args.get("q", "").strip()
+    products = PRODUCTS
+    
+    # Cargar catálogo dinámico
+    catalog_data = load_catalog_data()
+    
+    # Obtener los últimos 4 productos del catálogo
+    latest_products = get_latest_products(catalog_data, limit=4)
+    
+    # Cargar información de la empresa
+    company_info = load_company_info()
+    
+    # Obtener imágenes del carrusel hero
+    hero_images = get_hero_carousel_images()
+    
+    # Crear categorías dinámicas a partir del catálogo
+    dynamic_categories = ["Todos"] + list(catalog_data.keys())
+    
+    # Si la categoría seleccionada está en las dinámicas, usar el catálogo
+    if selected_category in dynamic_categories and selected_category != "Todos" and selected_category not in CATEGORIES:
+        # La categoría es del catálogo, mostrar productos del catálogo
+        # Pero mantener el flujo normal, el catálogo se muestra aparte
+        products = []
+    elif selected_category in CATEGORIES and selected_category != "Todos":
+        # Categoría estática, filtrar productos iniciales
+        products = [product for product in products if product["category"] == selected_category]
+    
+    if search:
+        # Buscar en productos iniciales
+        products = [product for product in products if search.casefold() in (product["name"] + " " + product["description"] + " " + product["category"]).casefold()]
+    
+    return render_template(
+        "index.html",
+        products=products,
+        catalog_data=catalog_data,
+        latest_products=latest_products,
+        company_info=company_info,
+        hero_images=hero_images,
+        categories=dynamic_categories,
+        selected_category=selected_category,
+        search=search,
+        whatsapp_url=whatsapp_url,
+    )
 
-@app.route('/api/empresa')
-def get_empresa():
-    return jsonify(EMPRESA_INFO)
 
-if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+@app.get("/catalogo/<category>/<product>/<filename>")
+def serve_catalog_image(category, product, filename):
+    """Sirve imágenes del catálogo desde la carpeta Catalogo"""
+    file_path = CATALOGO_PATH / category / product / filename
+    
+    if not file_path.exists():
+        return "Imagen no encontrada", 404
+    
+    # Detectar MIME type basado en la extensión
+    ext = file_path.suffix.lower()
+    mime_types = {
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.png': 'image/png',
+        '.gif': 'image/gif',
+        '.webp': 'image/webp',
+    }
+    mime_type = mime_types.get(ext, 'image/jpeg')
+    
+    return send_file(file_path, mimetype=mime_type)
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
