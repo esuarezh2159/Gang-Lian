@@ -27,6 +27,59 @@
 @media(max-width:680px){.site-header{height:70px;padding:0 20px}.brand{width:145px;height:49px;gap:7px}.brand img{width:42px;height:47px}.brand-copy strong{font-size:10px}.brand-copy small{font-size:6px}.main-nav{gap:15px;font-size:11px}.main-nav a:first-child{display:none}.header-cta{padding:10px 16px;font-size:12px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:40px 20px 20px;gap:30px}.hero-copy{padding:0}.hero h1{font-size:clamp(46px,12vw,68px)}.hero-copy>p{font-size:14px}.hero-footnote{margin-top:39px}.hero-visual{min-height:310px;height:310px}.service-strip{padding:20px 20px;grid-template-columns:1fr 1fr;gap:8px 0}.strip-intro{grid-column:1/-1;margin-bottom:9px}.service-item{min-height:54px}.service-item:nth-child(odd){border-left:0;padding-left:0}.catalog-section{padding:50px 20px 50px}.section-heading{display:block;margin-bottom:32px}.section-heading>p{margin-top:20px}.catalog-toolbar{align-items:flex-start;flex-direction:column}.category-tabs{gap:4px}.category-tab{padding:7px 9px}.search-form{align-self:flex-end;width:100%}.product-grid{grid-template-columns:1fr;gap:16px}.product-image{height:240px}.product-info h3,.product-info p{min-height:0}.statement{padding:40px 20px 35px;min-height:390px}.statement-top{align-items:flex-start;gap:16px}.statement-index{max-width:120px;text-align:right;line-height:1.7}.statement h2{font-size:clamp(40px,10vw,60px);margin:52px 0 26px}.statement-bottom{align-items:flex-start;flex-direction:column}.statement-stamp{font-size:170px;right:3%;top:14%}.site-footer{padding:23px 20px;flex-wrap:wrap}.site-footer span:nth-of-type(1){order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
+/* ===== ESTILOS MEJORADOS CTA ===== */
+.hero-actions{flex-direction:column;align-items:flex-start;gap:16px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 24px;font-size:14px;font-weight:600;border:none;border-radius:8px;cursor:pointer;transition:all .3s ease;text-decoration:none}
+.button-large{padding:18px 32px;font-size:16px;width:fit-content}
+.button-primary{background:linear-gradient(135deg, #b84237 0%, #c24d3f 100%);color:#f0f2ef;box-shadow:0 4px 15px rgba(184,66,55,.3)}
+.button-primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(184,66,55,.4);background:linear-gradient(135deg, #c24d3f 0%, #d05345 100%)}
+.button-secondary{background:transparent;border:2px solid #89aeb1;color:#89aeb1}
+.button-secondary:hover{background:#89aeb1;color:#111719;transform:translateY(-3px)}
+.button-whatsapp{background:linear-gradient(135deg, #25D366 0%, #1FAC56 100%);color:#fff;box-shadow:0 4px 15px rgba(37,211,102,.3)}
+.button-whatsapp:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(37,211,102,.4)}
+.button-icon{font-size:18px;display:inline-flex}
+.button-text{display:inline}
+
+/* ===== WIDGET FLOTANTE WHATSAPP ===== */
+.whatsapp-floating-btn{position:fixed;bottom:30px;right:30px;width:70px;height:70px;background:linear-gradient(135deg, #25D366 0%, #1FAC56 100%);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s ease;z-index:999;text-decoration:none}
+.whatsapp-floating-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,.6)}
+.whatsapp-floating-btn:before{content:'';position:absolute;width:100%;height:100%;background:inherit;border-radius:50%;animation:pulse 2s infinite;opacity:.5;top:0;left:0}
+@keyframes pulse{0%{transform:scale(1);opacity:.5}50%{transform:scale(1.15);opacity:.3}100%{transform:scale(1);opacity:.5}}
+.whatsapp-label{position:absolute;bottom:-35px;right:0;white-space:nowrap;font-size:12px;background:rgba(37,211,102,.9);padding:6px 12px;border-radius:4px;font-weight:600}
+
+/* ===== MODAL DE CONTACTO ===== */
+.contact-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2100;align-items:center;justify-content:center;padding:20px}
+.contact-modal-content{position:relative;z-index:2101;background:var(--ink);border:1px solid rgba(137,174,177,.2);border-radius:12px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.contact-modal-content h2{font:600 32px var(--font-display);letter-spacing:-.06em;margin:0 0 10px;color:var(--paper)}
+.contact-modal-content>p{color:#9ba6a4;margin:0 0 30px}
+.form-group{margin-bottom:20px;display:flex;flex-direction:column}
+.form-group label{color:var(--paper);font-weight:600;margin-bottom:8px;font-size:14px}
+.form-group input,.form-group textarea{background:rgba(240,242,239,.05);border:1px solid rgba(137,174,177,.3);color:var(--paper);padding:12px 14px;border-radius:6px;font-family:var(--font-body);font-size:14px;transition:all .2s ease}
+.form-group input:focus,.form-group textarea:focus{outline:none;background:rgba(240,242,239,.1);border-color:#89aeb1;box-shadow:0 0 0 3px rgba(137,174,177,.1)}
+.form-group textarea{resize:vertical;min-height:100px}
+
+/* ===== RESPONSIVE MEJORADO ===== */
+@media(max-width:1000px){
+  .hero-actions{gap:12px}
+  .button{padding:12px 20px;font-size:13px}
+  .button-large{padding:14px 24px;font-size:14px}
+  .whatsapp-floating-btn{width:60px;height:60px;font-size:28px;bottom:20px;right:20px}
+}
+
+@media(max-width:680px){
+  .hero-actions{flex-direction:column;width:100%;gap:12px}
+  .button{width:100%;padding:14px 20px;font-size:13px}
+  .button-large{width:100%}
+  .button-secondary{width:100%}
+  .button-whatsapp{width:100%}
+  .hero-actions .button{padding:14px 20px}
+  .whatsapp-floating-btn{width:56px;height:56px;font-size:24px;bottom:16px;right:16px}
+  .whatsapp-floating-btn:before{display:none}
+  .contact-modal-content{max-width:90vw;padding:30px 20px}
+  .hero h1{margin-bottom:16px}
+  .hero-copy>p{margin-bottom:24px}
+}
+
 /* Estilos personalizados para scrollbar */
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:transparent}
