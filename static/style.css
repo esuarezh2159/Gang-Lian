@@ -141,12 +141,6 @@
 .button-large{padding:18px 32px;font-size:16px;width:fit-content}
 .button-primary{background:linear-gradient(135deg, #b84237 0%, #c24d3f 100%);color:#f0f2ef;box-shadow:0 4px 15px rgba(184,66,55,.3)}
 .button-primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(184,66,55,.4);background:linear-gradient(135deg, #c24d3f 0%, #d05345 100%)}
-.button-secondary{background:transparent;border:2px solid #89aeb1;color:#89aeb1}
-.button-secondary:hover{background:#89aeb1;color:#111719;transform:translateY(-3px)}
-.button-whatsapp{background:linear-gradient(135deg, #25D366 0%, #1FAC56 100%);color:#fff;box-shadow:0 4px 15px rgba(37,211,102,.3)}
-.button-whatsapp:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(37,211,102,.4)}
-.button-icon{font-size:18px;display:inline-flex}
-.button-text{display:inline}
 
 /* ===== WIDGET FLOTANTE WHATSAPP ===== */
 .whatsapp-floating-btn{position:fixed;bottom:30px;right:30px;width:70px;height:70px;background:linear-gradient(135deg, #25D366 0%, #1FAC56 100%);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:all .3s ease;z-index:999;text-decoration:none}
