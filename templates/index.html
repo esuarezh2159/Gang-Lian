@@ -201,7 +201,7 @@
             <h3 onclick="event.stopPropagation()">{{ producto.name }}</h3>
             <p style="max-height: 100px; overflow: hidden; text-overflow: ellipsis;">{{ producto.description.split('Descripción:')[1].split('Características')[0] if 'Descripción:' in producto.description else 'Producto de alta calidad' }}</p>
             <a class="whatsapp-link" href="javascript:void(0);" onclick="const article = this.closest('article'); const script = article.querySelector('script[data-product]'); const prod = JSON.parse(script.textContent); const url = generateWhatsAppUrl(prod.name, prod.description); window.open(url, '_blank'); event.stopPropagation(); return false;">
-              <span class="whatsapp-icon" aria-hidden="true">◉</span> Más información <span class="whatsapp-arrow" aria-hidden="true">↗</span>
+              Más información
             </a>
           </div>
           <script type="application/json" data-product>
@@ -562,8 +562,8 @@
           description = description.split('Descripción:')[1].split('Características')[0].trim();
         }
         
-        // Crear mensaje con emojis y características
-        message = `¡Hola! Me interesa este producto:\n\n📦 *${productName}*\n\n${description}\n\n¿Pueden ayudarme con más información?`;
+        // Crear mensaje con características
+        message = `¡Hola! Me interesa este producto:\n\n*${productName}*\n\n${description}\n\n¿Pueden ayudarme con más información?`;
       } else {
         message = `¡Hola! Me interesa recibir información sobre ${productName}. ¿Pueden ayudarme?`;
       }
@@ -923,7 +923,7 @@
           whatsappLink.href = whatsappUrl;
           whatsappLink.target = '_blank';
           whatsappLink.rel = 'noopener noreferrer';
-          whatsappLink.textContent = '◉ Info';
+          whatsappLink.textContent = 'Más información';
           whatsappLink.onclick = function(e) {
             e.stopPropagation();
             return true;
