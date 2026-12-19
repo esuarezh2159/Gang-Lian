@@ -40,28 +40,28 @@ PRODUCTS = [
         "name": "Plataforma elevadora inteligente GL-01",
         "category": "Plataformas",
         "description": "Convierte cualquier mesa en una estación de trabajo activa, cómoda y adaptable.",
-        "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+        "image": "/static/no-image.svg",
         "label": "MÁS VENDIDO",
     },
     {
         "name": "Escritorio eléctrico Elevate Pro",
         "category": "Escritorios",
         "description": "Altura regulable con un movimiento. Diseñado para acompañar tu ritmo de trabajo.",
-        "image": "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1000&q=85",
+        "image": "/static/no-image.svg",
         "label": "ERGONOMÍA",
     },
     {
         "name": "Silla ergonómica Ergo Flex",
         "category": "Sillas",
         "description": "Soporte inteligente y comodidad duradera para largas jornadas de concentración.",
-        "image": "https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=1000&q=85",
+        "image": "/static/no-image.svg",
         "label": "CONFORT DIARIO",
     },
     {
         "name": "Estación ejecutiva Workstation",
         "category": "Oficina integral",
         "description": "Una solución completa para crear espacios profesionales, ordenados y productivos.",
-        "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+        "image": "/static/no-image.svg",
         "label": "PROYECTOS",
     },
 ]
@@ -121,7 +121,7 @@ def load_catalog_data():
             
             # Si no hay imágenes, usar imagen por defecto
             if not images:
-                images = ["https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85"]
+                images = ["/static/no-image.svg"]
             
             # Primera imagen es la principal
             primary_image = images[0]
