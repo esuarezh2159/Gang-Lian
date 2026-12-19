@@ -411,32 +411,37 @@
   <!-- Modal de Producto -->
   <div id="productModal" class="product-modal" style="display: none;">
     <div class="modal-overlay" onclick="closeProductModal()"></div>
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeProductModal()">✕</button>
+    <div class="modal-content" style="width: 95%; max-width: 1200px; max-height: 90vh; display: flex; flex-direction: column; padding: 0;">
+      <button class="modal-close" onclick="closeProductModal()" style="position: absolute; top: 20px; right: 20px; z-index: 100;">✕</button>
       
-      <div class="modal-body">
+      <div class="modal-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 40px; height: 100%; overflow-y: auto;">
         <!-- Galería de imágenes -->
-        <div class="modal-gallery">
-          <img id="modalImage" src="" alt="Producto" style="width: 100%; height: auto; border-radius: 8px; object-fit: contain;">
-          <div class="modal-gallery-nav">
-            <button class="gallery-prev" onclick="prevImage()">‹</button>
-            <button class="gallery-next" onclick="nextImage()">›</button>
+        <div class="modal-gallery" style="display: flex; flex-direction: column; gap: 15px; justify-content: center;">
+          <div style="position: relative; background: rgba(137,174,177,.05); border-radius: 12px; padding: 20px; display: flex; align-items: center; justify-content: center; min-height: 400px;">
+            <img id="modalImage" src="" alt="Producto" style="max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 8px;">
+          </div>
+          <div class="modal-gallery-nav" style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+            <button class="gallery-prev" onclick="prevImage()" style="background: #b84237; color: white; border: none; width: 50px; height: 50px; border-radius: 8px; font-size: 24px; cursor: pointer; transition: all .3s ease; display: flex; align-items: center; justify-content: center;">‹</button>
+            <div id="imageCounter" style="color: #9ba6a4; font-size: 14px; font-weight: 600; text-align: center; flex: 1;"></div>
+            <button class="gallery-next" onclick="nextImage()" style="background: #b84237; color: white; border: none; width: 50px; height: 50px; border-radius: 8px; font-size: 24px; cursor: pointer; transition: all .3s ease; display: flex; align-items: center; justify-content: center;">›</button>
           </div>
         </div>
         
         <!-- Información del producto -->
-        <div class="modal-info">
-          <h2 id="modalTitle" style="font-family: 'Manrope', sans-serif; font-size: 32px; margin: 0 0 20px; color: var(--paper); letter-spacing: -.06em;"></h2>
+        <div class="modal-info" style="display: flex; flex-direction: column; gap: 20px; overflow-y: auto; padding-right: 20px;">
+          <div>
+            <h2 id="modalTitle" style="font-family: 'Manrope', sans-serif; font-size: 42px; margin: 0 0 25px; color: var(--paper); letter-spacing: -.06em; line-height: 1.2;"></h2>
+          </div>
           
-          <div id="modalDescription" style="color: #9ba6a4; font-size: 14px; line-height: 1.8; margin-bottom: 30px; max-height: 300px; overflow-y: auto; white-space: pre-wrap;"></div>
+          <div id="modalDescription" style="color: #9ba6a4; font-size: 15px; line-height: 1.8; margin-bottom: 10px; white-space: pre-wrap; overflow-y: auto; flex: 1; padding-right: 10px;"></div>
           
           <!-- CTA Buttons -->
-          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-            <a id="modalWhatsApp" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+          <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(184,66,55,.15);">
+            <a id="modalWhatsApp" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration: none; flex: 1; min-width: 200px; text-align: center;">
               Consultar por WhatsApp <span>↗</span>
             </a>
-            <button class="button button-outline" onclick="closeProductModal()" style="border: none; cursor: pointer;">
-              Cerrar <span>✕</span>
+            <button class="button button-outline" onclick="closeProductModal()" style="border: 1px solid rgba(184,66,55,.3); cursor: pointer; padding: 12px 30px; min-width: 120px;">
+              Cerrar
             </button>
           </div>
         </div>
@@ -570,6 +575,9 @@
         modalWhatsApp.href = whatsappUrl;
       }
       
+      // Actualizar contador de imágenes
+      updateImageCounter();
+      
       // Mostrar modal
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
@@ -610,12 +618,22 @@
     function nextImage() {
       currentImageIndex = (currentImageIndex + 1) % currentProductImages.length;
       document.getElementById('modalImage').src = currentProductImages[currentImageIndex];
+      updateImageCounter();
     }
 
     // Función para imagen anterior
     function prevImage() {
       currentImageIndex = (currentImageIndex - 1 + currentProductImages.length) % currentProductImages.length;
       document.getElementById('modalImage').src = currentProductImages[currentImageIndex];
+      updateImageCounter();
+    }
+
+    // Función para actualizar el contador de imágenes
+    function updateImageCounter() {
+      const counter = document.getElementById('imageCounter');
+      if (counter && currentProductImages.length > 1) {
+        counter.textContent = `${currentImageIndex + 1} / ${currentProductImages.length}`;
+      }
     }
 
     // Cerrar modal con tecla ESC
