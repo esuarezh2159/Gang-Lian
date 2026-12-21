@@ -110,19 +110,25 @@
         let heroImages = {{ hero_images | tojson }};
         let heroAutoPlayInterval = null;
         
+        console.log('=== HERO CAROUSEL INIT ===');
+        console.log('Total images:', heroImages.length);
+        console.log('Images data:', heroImages);
+        
         function updateHeroBackground() {
           if (heroImages.length === 0) {
-            console.warn('No hero images available');
+            console.warn('⚠️ No hero images available');
             return;
           }
           
           const bgDiv = document.getElementById('heroBgImage');
           if (bgDiv) {
             const imageUrl = heroImages[heroCurrentIndex].url;
-            console.log(`Actualizando fondo a imagen ${heroCurrentIndex}: ${imageUrl}`);
+            const imageName = heroImages[heroCurrentIndex].name;
+            console.log(`📸 [${heroCurrentIndex}] Switching to: ${imageName} → ${imageUrl}`);
             bgDiv.style.backgroundImage = `url('${imageUrl}')`;
+            console.log(`✅ Background image URL set`);
           } else {
-            console.error('heroBgImage element not found');
+            console.error('❌ heroBgImage element not found');
           }
           
           // Actualizar indicadores
@@ -139,18 +145,21 @@
         
         function heroCarouselNext() {
           heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
+          console.log(`→ Next: index now ${heroCurrentIndex}`);
           updateHeroBackground();
           resetAutoPlay();
         }
         
         function heroCarouselPrev() {
           heroCurrentIndex = (heroCurrentIndex - 1 + heroImages.length) % heroImages.length;
+          console.log(`← Prev: index now ${heroCurrentIndex}`);
           updateHeroBackground();
           resetAutoPlay();
         }
         
         function heroCarouselGoTo(index) {
           heroCurrentIndex = index;
+          console.log(`🎯 GoTo: index ${index}`);
           updateHeroBackground();
           resetAutoPlay();
         }
@@ -160,6 +169,7 @@
           
           heroAutoPlayInterval = setInterval(() => {
             heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
+            console.log(`⏱️ AutoPlay: index now ${heroCurrentIndex}`);
             updateHeroBackground();
           }, 5000); // Cambiar imagen cada 5 segundos
         }
@@ -171,13 +181,13 @@
         
         // Iniciar carrusel
         document.addEventListener('DOMContentLoaded', () => {
-          console.log('Hero carousel initialized with images:', heroImages);
+          console.log('🚀 DOMContentLoaded - initializing carousel');
           updateHeroBackground();
           startAutoPlay();
         });
         
         // Log inmediato para ver si heroImages se cargó
-        console.log('Hero images loaded:', heroImages);
+        console.log('✅ Hero carousel script loaded');
       </script>
     </section>
 
