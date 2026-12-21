@@ -79,8 +79,8 @@
         </div>
         <div class="hero-footnote"><span class="footnote-line"></span> INGENIERÍA PARA EL TRABAJO DE HOY</div>
       </div>
-      <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" id="heroCarousel" style="position: relative;">
-        <img id="heroImage" src="{{ hero_images[0].url if hero_images else url_for('static', filename='no-image.svg') }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0;">
+      <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" id="heroCarousel" style="position: relative; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%);">
+        <img id="heroImage" src="{{ hero_images[0].url if hero_images else '#' }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: {% if not hero_images %}none{% endif %};" onerror="this.style.display='none'">
         <div class="visual-overlay"></div>
         <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
         <div class="hero-mark">GL<span>.</span></div>
