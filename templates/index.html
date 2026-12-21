@@ -75,7 +75,7 @@
       {% endif %}
       
       <!-- Content Overlay -->
-      <div style="position: relative; z-index: 1;">
+      <div style="position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 60px 7.2%; min-height: 630px;">
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span> DISEÑO QUE SE ADAPTA A SUS NECESIDADES</span>
           <h1>Un mejor espacio.<br><span>Una mejor forma</span><br>de trabajar.</h1>
@@ -88,23 +88,20 @@
           </div>
           <div class="hero-footnote"><span class="footnote-line"></span> INGENIERÍA PARA EL TRABAJO DE HOY</div>
         </div>
-        <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" style="position: relative; display: flex; align-items: center; justify-content: center;">
-          <!-- Controles del Carrusel -->
-          <button id="heroPrev" style="position: absolute; left: 20px; background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselPrev()" aria-label="Imagen anterior">‹</button>
-          <button id="heroNext" style="position: absolute; right: 20px; background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselNext()" aria-label="Imagen siguiente">›</button>
-          
-          <!-- Indicadores de posición -->
-          <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
-            {% for image in hero_images %}
-            <button class="carousel-dot" data-index="{{ loop.index0 }}" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(240,242,239,0.5); border: none; cursor: pointer; transition: all .3s ease;" onclick="heroCarouselGoTo({{ loop.index0 }})" aria-label="Ir a imagen {{ loop.index }}"></button>
-            {% endfor %}
-          </div>
-          
-          <!-- Captions -->
-          <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
-          <div class="hero-mark">GL<span>.</span></div>
+      </div>
+
+      <!-- Carrusel Controls (Floated) -->
+      <div style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; align-items: center; gap: 20px;">
+        <button id="heroPrev" style="background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease;" onclick="heroCarouselPrev()" aria-label="Imagen anterior">‹</button>
+        
+        <!-- Indicadores de posición -->
+        <div style="display: flex; gap: 8px;">
+          {% for image in hero_images %}
+          <button class="carousel-dot" data-index="{{ loop.index0 }}" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(240,242,239,0.5); border: none; cursor: pointer; transition: all .3s ease;" onclick="heroCarouselGoTo({{ loop.index0 }})" aria-label="Ir a imagen {{ loop.index }}"></button>
+          {% endfor %}
         </div>
-        <div class="hero-side-note">GANG LIAN <span>—</span> SOLUCIONES PARA TU OFICINA</div>
+        
+        <button id="heroNext" style="background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease;" onclick="heroCarouselNext()" aria-label="Imagen siguiente">›</button>
       </div>
 
       <script>
