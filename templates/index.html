@@ -111,11 +111,18 @@
         let heroAutoPlayInterval = null;
         
         function updateHeroBackground() {
-          if (heroImages.length === 0) return;
+          if (heroImages.length === 0) {
+            console.warn('No hero images available');
+            return;
+          }
           
           const bgDiv = document.getElementById('heroBgImage');
           if (bgDiv) {
-            bgDiv.style.backgroundImage = `url('${heroImages[heroCurrentIndex].url}')`;
+            const imageUrl = heroImages[heroCurrentIndex].url;
+            console.log(`Actualizando fondo a imagen ${heroCurrentIndex}: ${imageUrl}`);
+            bgDiv.style.backgroundImage = `url('${imageUrl}')`;
+          } else {
+            console.error('heroBgImage element not found');
           }
           
           // Actualizar indicadores
@@ -164,82 +171,15 @@
         
         // Iniciar carrusel
         document.addEventListener('DOMContentLoaded', () => {
+          console.log('Hero carousel initialized with images:', heroImages);
           updateHeroBackground();
           startAutoPlay();
         });
+        
+        // Log inmediato para ver si heroImages se cargó
+        console.log('Hero images loaded:', heroImages);
       </script>
     </section>
-
-    <script>
-      // Variables globales del carrusel
-      let heroCurrentIndex = 0;
-      let heroImages = {{ hero_images | tojson }};
-      let heroAutoPlayInterval = null;
-      
-      function updateHeroCarousel() {
-        if (heroImages.length === 0) return;
-        
-        const heroImg = document.getElementById('heroImage');
-        if (heroImg) {
-          heroImg.style.opacity = '0';
-          heroImg.style.transition = 'opacity 0.5s ease';
-          
-          setTimeout(() => {
-            heroImg.src = heroImages[heroCurrentIndex].url;
-            heroImg.style.opacity = '1';
-          }, 250);
-        }
-        
-        // Actualizar indicadores
-        document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
-          if (idx === heroCurrentIndex) {
-            dot.style.background = 'rgba(240,242,239,1)';
-            dot.style.transform = 'scale(1.2)';
-          } else {
-            dot.style.background = 'rgba(240,242,239,0.5)';
-            dot.style.transform = 'scale(1)';
-          }
-        });
-      }
-      
-      function heroCarouselNext() {
-        heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
-        updateHeroCarousel();
-        resetAutoPlay();
-      }
-      
-      function heroCarouselPrev() {
-        heroCurrentIndex = (heroCurrentIndex - 1 + heroImages.length) % heroImages.length;
-        updateHeroCarousel();
-        resetAutoPlay();
-      }
-      
-      function heroCarouselGoTo(index) {
-        heroCurrentIndex = index;
-        updateHeroCarousel();
-        resetAutoPlay();
-      }
-      
-      function startAutoPlay() {
-        if (heroImages.length <= 1) return;
-        
-        heroAutoPlayInterval = setInterval(() => {
-          heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
-          updateHeroCarousel();
-        }, 5000); // Cambiar imagen cada 5 segundos
-      }
-      
-      function resetAutoPlay() {
-        clearInterval(heroAutoPlayInterval);
-        startAutoPlay();
-      }
-      
-      // Iniciar carrusel
-      document.addEventListener('DOMContentLoaded', () => {
-        updateHeroCarousel();
-        startAutoPlay();
-      });
-    </script>
 
     <section class="service-strip" id="soluciones" aria-label="Nuestras soluciones">
       <div class="strip-intro">TODO LO QUE TU ESPACIO<br>NECESITA PARA AVANZAR</div>
