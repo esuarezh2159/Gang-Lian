@@ -66,39 +66,47 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> DISEÑO QUE SE ADAPTA A SUS NECESIDADES</span>
-        <h1>Un mejor espacio.<br><span>Una mejor forma</span><br>de trabajar.</h1>
-        <p>Plataformas elevadoras, escritorios ergonómicos y mobiliario corporativo de clase mundial.</p>
-        <div class="hero-actions">
-          <a class="button button-primary button-large" href="#catalogo">
-            <span class="button-text">Explorar Catálogo</span>
-            <span class="button-arrow">→</span>
-          </a>
+    <section class="hero" id="inicio" style="position: relative; overflow: hidden;">
+      <!-- Background Image with Blur -->
+      {% if hero_images %}
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; background-attachment: scroll; filter: blur(10px) brightness(0.35); z-index: 0;"></div>
+      {% endif %}
+      
+      <!-- Content Overlay -->
+      <div style="position: relative; z-index: 1;">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> DISEÑO QUE SE ADAPTA A SUS NECESIDADES</span>
+          <h1>Un mejor espacio.<br><span>Una mejor forma</span><br>de trabajar.</h1>
+          <p>Plataformas elevadoras, escritorios ergonómicos y mobiliario corporativo de clase mundial.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#catalogo">
+              <span class="button-text">Explorar Catálogo</span>
+              <span class="button-arrow">→</span>
+            </a>
+          </div>
+          <div class="hero-footnote"><span class="footnote-line"></span> INGENIERÍA PARA EL TRABAJO DE HOY</div>
         </div>
-        <div class="hero-footnote"><span class="footnote-line"></span> INGENIERÍA PARA EL TRABAJO DE HOY</div>
-      </div>
-      <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" id="heroCarousel" style="position: relative; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%);">
-        <img id="heroImage" src="{{ hero_images[0].url if hero_images else '#' }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: {% if not hero_images %}none{% endif %};" onerror="this.style.display='none'">
-        <div class="visual-overlay"></div>
-        <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
-        <div class="hero-mark">GL<span>.</span></div>
-        
-        <!-- Carrusel controles -->
-        {% if hero_images|length > 1 %}
-        <button id="heroPrev" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselPrev()" aria-label="Imagen anterior">‹</button>
-        <button id="heroNext" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselNext()" aria-label="Imagen siguiente">›</button>
-        
-        <!-- Indicadores de posición -->
-        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
-          {% for image in hero_images %}
-          <button class="carousel-dot" data-index="{{ loop.index0 }}" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(240,242,239,0.5); border: none; cursor: pointer; transition: all .3s ease;" onclick="heroCarouselGoTo({{ loop.index0 }})" aria-label="Ir a imagen {{ loop.index }}"></button>
-          {% endfor %}
+        <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" id="heroCarousel" style="position: relative; background: transparent;">
+          <img id="heroImage" src="{{ hero_images[0].url if hero_images else '#' }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: {% if not hero_images %}none{% endif %}; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);" onerror="this.style.display='none'">
+          <div class="visual-overlay"></div>
+          <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
+          <div class="hero-mark">GL<span>.</span></div>
+          
+          <!-- Carrusel controles -->
+          {% if hero_images|length > 1 %}
+          <button id="heroPrev" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselPrev()" aria-label="Imagen anterior">‹</button>
+          <button id="heroNext" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselNext()" aria-label="Imagen siguiente">›</button>
+          
+          <!-- Indicadores de posición -->
+          <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+            {% for image in hero_images %}
+            <button class="carousel-dot" data-index="{{ loop.index0 }}" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(240,242,239,0.5); border: none; cursor: pointer; transition: all .3s ease;" onclick="heroCarouselGoTo({{ loop.index0 }})" aria-label="Ir a imagen {{ loop.index }}"></button>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
-        {% endif %}
+        <div class="hero-side-note">GANG LIAN <span>—</span> SOLUCIONES PARA TU OFICINA</div>
       </div>
-      <div class="hero-side-note">GANG LIAN <span>—</span> SOLUCIONES PARA TU OFICINA</div>
     </section>
 
     <script>
