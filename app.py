@@ -324,6 +324,11 @@ def cache_stats():
         "cache_expires_in_seconds": max(0, int(time_remaining)),
         "ttl_seconds": catalog_cache.ttl_seconds
     }
+
+
+@app.get("/")
+def home():
+    """Ruta principal - Renderiza la página de inicio"""
     selected_category = request.args.get("categoria", "Todos")
     search = request.args.get("q", "").strip()
     products = PRODUCTS
