@@ -67,9 +67,11 @@
 
   <main>
     <section class="hero" id="inicio" style="position: relative; overflow: hidden;">
-      <!-- Background Image with Blur -->
+      <!-- Background Image with Blur (Rotating Carousel) -->
       {% if hero_images %}
-      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; background-attachment: scroll; filter: blur(10px) brightness(0.35); z-index: 0;"></div>
+      <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;">
+        <div id="heroBgImage" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(10px) brightness(0.35); transition: background-image 0.8s ease-in-out;"></div>
+      </div>
       {% endif %}
       
       <!-- Content Overlay -->
@@ -86,16 +88,10 @@
           </div>
           <div class="hero-footnote"><span class="footnote-line"></span> INGENIERÍA PARA EL TRABAJO DE HOY</div>
         </div>
-        <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" id="heroCarousel" style="position: relative; background: transparent;">
-          <img id="heroImage" src="{{ hero_images[0].url if hero_images else '#' }}" alt="Hero carousel" style="width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; display: {% if not hero_images %}none{% endif %}; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);" onerror="this.style.display='none'">
-          <div class="visual-overlay"></div>
-          <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
-          <div class="hero-mark">GL<span>.</span></div>
-          
-          <!-- Carrusel controles -->
-          {% if hero_images|length > 1 %}
-          <button id="heroPrev" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselPrev()" aria-label="Imagen anterior">‹</button>
-          <button id="heroNext" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselNext()" aria-label="Imagen siguiente">›</button>
+        <div class="hero-visual" role="img" aria-label="Oficina contemporánea con mobiliario ergonómico" style="position: relative; display: flex; align-items: center; justify-content: center;">
+          <!-- Controles del Carrusel -->
+          <button id="heroPrev" style="position: absolute; left: 20px; background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselPrev()" aria-label="Imagen anterior">‹</button>
+          <button id="heroNext" style="position: absolute; right: 20px; background: rgba(0,0,0,0.3); border: none; color: white; font-size: 24px; cursor: pointer; padding: 15px 20px; border-radius: 4px; transition: all .3s ease; z-index: 10;" onclick="heroCarouselNext()" aria-label="Imagen siguiente">›</button>
           
           <!-- Indicadores de posición -->
           <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
@@ -103,10 +99,78 @@
             <button class="carousel-dot" data-index="{{ loop.index0 }}" style="width: 10px; height: 10px; border-radius: 50%; background: rgba(240,242,239,0.5); border: none; cursor: pointer; transition: all .3s ease;" onclick="heroCarouselGoTo({{ loop.index0 }})" aria-label="Ir a imagen {{ loop.index }}"></button>
             {% endfor %}
           </div>
-          {% endif %}
+          
+          <!-- Captions -->
+          <div class="visual-caption"><span>01 / ESPACIOS ACTIVOS</span><span>BUEN DISEÑO, MEJOR TRABAJO</span></div>
+          <div class="hero-mark">GL<span>.</span></div>
         </div>
         <div class="hero-side-note">GANG LIAN <span>—</span> SOLUCIONES PARA TU OFICINA</div>
       </div>
+
+      <script>
+        // Variables globales del carrusel
+        let heroCurrentIndex = 0;
+        let heroImages = {{ hero_images | tojson }};
+        let heroAutoPlayInterval = null;
+        
+        function updateHeroBackground() {
+          if (heroImages.length === 0) return;
+          
+          const bgDiv = document.getElementById('heroBgImage');
+          if (bgDiv) {
+            bgDiv.style.backgroundImage = `url('${heroImages[heroCurrentIndex].url}')`;
+          }
+          
+          // Actualizar indicadores
+          document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+            if (idx === heroCurrentIndex) {
+              dot.style.background = 'rgba(240,242,239,1)';
+              dot.style.transform = 'scale(1.2)';
+            } else {
+              dot.style.background = 'rgba(240,242,239,0.5)';
+              dot.style.transform = 'scale(1)';
+            }
+          });
+        }
+        
+        function heroCarouselNext() {
+          heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
+          updateHeroBackground();
+          resetAutoPlay();
+        }
+        
+        function heroCarouselPrev() {
+          heroCurrentIndex = (heroCurrentIndex - 1 + heroImages.length) % heroImages.length;
+          updateHeroBackground();
+          resetAutoPlay();
+        }
+        
+        function heroCarouselGoTo(index) {
+          heroCurrentIndex = index;
+          updateHeroBackground();
+          resetAutoPlay();
+        }
+        
+        function startAutoPlay() {
+          if (heroImages.length <= 1) return;
+          
+          heroAutoPlayInterval = setInterval(() => {
+            heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
+            updateHeroBackground();
+          }, 5000); // Cambiar imagen cada 5 segundos
+        }
+        
+        function resetAutoPlay() {
+          clearInterval(heroAutoPlayInterval);
+          startAutoPlay();
+        }
+        
+        // Iniciar carrusel
+        document.addEventListener('DOMContentLoaded', () => {
+          updateHeroBackground();
+          startAutoPlay();
+        });
+      </script>
     </section>
 
     <script>
