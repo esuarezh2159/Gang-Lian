@@ -54,11 +54,29 @@ class CatalogCache:
 # Instancia global del caché
 catalog_cache = CatalogCache(ttl_seconds=300)  # 5 minutos
 
+# Ruta explícita para servir imágenes hero
+@app.route('/static/hero-images/<filename>')
+def serve_hero_image(filename):
+    """Serve hero carousel images from static/hero-images folder"""
+    allowed_files = ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg']
+    
+    # Security: only allow specific files
+    if filename not in allowed_files:
+        return "File not found", 404
+    
+    file_path = Path(__file__).parent / 'static' / 'hero-images' / filename
+    
+    if not file_path.exists():
+        print(f"[HERO] File not found: {file_path}")
+        return "File not found", 404
+    
+    print(f"[HERO] Serving: {filename}")
+    
+    response = send_file(str(file_path), mimetype='image/jpeg')
+    return response
+
 # Ruta al catálogo
 CATALOGO_PATH = Path(__file__).parent / 'Catalogo'
-
-
-# Ruta al catálogo
 
 # Número de WhatsApp de la empresa
 WHATSAPP_NUMBER = "+51974864315"
