@@ -1,10 +1,58 @@
 import os
+import time
 from urllib.parse import quote
 from pathlib import Path
 from flask import Flask, render_template, request, send_file
 
 # Configurar Flask para servir assets estáticos desde la carpeta 'static'
 app = Flask(__name__, static_folder='static', static_url_path='/static')
+
+# ===== SISTEMA DE CACHÉ =====
+class CatalogCache:
+    """Sistema de caché con TTL para el catálogo dinámico"""
+    def __init__(self, ttl_seconds=300):
+        self.ttl_seconds = ttl_seconds
+        self.data = None
+        self.timestamp = None
+        self.catalog_path = None
+        self.last_check = None
+    
+    def is_valid(self, catalog_path):
+        """Verifica si el caché es válido"""
+        # Si no hay datos, no es válido
+        if self.data is None or self.timestamp is None:
+            return False
+        
+        # Si pasó el TTL, no es válido
+        if time.time() - self.timestamp > self.ttl_seconds:
+            return False
+        
+        # Si la carpeta del catálogo cambió, no es válido
+        if self.catalog_path != catalog_path:
+            return False
+        
+        return True
+    
+    def get(self, catalog_path):
+        """Obtiene datos del caché si es válido"""
+        if self.is_valid(catalog_path):
+            return self.data
+        return None
+    
+    def set(self, data, catalog_path):
+        """Almacena datos en el caché"""
+        self.data = data
+        self.timestamp = time.time()
+        self.catalog_path = catalog_path
+    
+    def clear(self):
+        """Limpia el caché"""
+        self.data = None
+        self.timestamp = None
+        self.catalog_path = None
+
+# Instancia global del caché
+catalog_cache = CatalogCache(ttl_seconds=300)  # 5 minutos
 
 # Registrar carpeta adicional para hero images
 @app.route('/static/hero-images/<filename>')
@@ -70,10 +118,19 @@ CATEGORIES = ["Todos", "Plataformas", "Escritorios", "Sillas", "Oficina integral
 
 
 def load_catalog_data():
-    """Carga dinámicamente todas las categorías y productos del catálogo"""
+    """Carga dinámicamente todas las categorías y productos del catálogo con caché"""
+    global catalog_cache
+    
+    # Intentar obtener del caché
+    cached_data = catalog_cache.get(CATALOGO_PATH)
+    if cached_data is not None:
+        return cached_data
+    
+    # Si no está en caché, cargar desde el sistema de archivos
     categories = {}
     
     if not CATALOGO_PATH.exists():
+        catalog_cache.set(categories, CATALOGO_PATH)
         return categories
     
     # Iterar sobre cada categoría (carpetas principales en Catalogo/)
@@ -143,6 +200,9 @@ def load_catalog_data():
                 "products": products,
                 "folder": category_folder.name
             }
+    
+    # Almacenar en caché
+    catalog_cache.set(categories, CATALOGO_PATH)
     
     return categories
 
@@ -222,8 +282,48 @@ def get_hero_carousel_images():
     return sorted(images, key=lambda x: x['name'])
 
 
-@app.get("/")
-def home():
+@app.after_request
+def add_cache_headers(response):
+    """Agrega headers HTTP de caché apropiados según el tipo de contenido"""
+    if request.path.startswith('/static/'):
+        # Archivos estáticos: 30 días
+        response.cache_control.max_age = 2592000
+        response.cache_control.public = True
+    elif request.path.startswith('/catalogo/'):
+        # Imágenes del catálogo: 7 días
+        response.cache_control.max_age = 604800
+        response.cache_control.public = True
+    elif response.content_type and 'html' in response.content_type:
+        # HTML: validar con servidor (no caché local)
+        response.cache_control.max_age = 0
+        response.cache_control.no_cache = True
+    
+    return response
+
+
+@app.get("/admin/cache/clear")
+def clear_cache():
+    """Endpoint para limpiar el caché (uso administrativo)"""
+    global catalog_cache
+    catalog_cache.clear()
+    return {"status": "success", "message": "Caché limpiado correctamente"}, 200
+
+
+@app.get("/admin/cache/stats")
+def cache_stats():
+    """Endpoint para obtener estadísticas del caché"""
+    if catalog_cache.data is None:
+        return {"cached": False, "ttl_seconds": catalog_cache.ttl_seconds}
+    
+    time_remaining = catalog_cache.ttl_seconds - (time.time() - catalog_cache.timestamp)
+    return {
+        "cached": True,
+        "products_count": sum(len(cat.get('products', [])) for cat in catalog_cache.data.values()),
+        "categories_count": len(catalog_cache.data),
+        "cache_created_at": catalog_cache.timestamp,
+        "cache_expires_in_seconds": max(0, int(time_remaining)),
+        "ttl_seconds": catalog_cache.ttl_seconds
+    }
     selected_category = request.args.get("categoria", "Todos")
     search = request.args.get("q", "").strip()
     products = PRODUCTS
