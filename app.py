@@ -55,7 +55,7 @@ class CatalogCache:
 catalog_cache = CatalogCache(ttl_seconds=300)  # 5 minutos
 
 # Ruta explícita para servir imágenes hero
-@app.route('/static/hero-images/<filename>')
+@app.route('/hero-images/<filename>')
 def serve_hero_image(filename):
     """Serve hero carousel images from static/hero-images folder"""
     allowed_files = ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg']
@@ -273,7 +273,7 @@ def get_hero_carousel_images():
         image_files = sorted(hero_images_path.glob(f'*.{ext}'))
         for image_file in image_files:
             images.append({
-                'url': f"/static/hero-images/{image_file.name}",
+                'url': f"/hero-images/{image_file.name}",
                 'name': image_file.name
             })
     
