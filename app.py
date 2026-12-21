@@ -57,6 +57,9 @@ catalog_cache = CatalogCache(ttl_seconds=300)  # 5 minutos
 # Ruta al catálogo
 CATALOGO_PATH = Path(__file__).parent / 'Catalogo'
 
+
+# Ruta al catálogo
+
 # Número de WhatsApp de la empresa
 WHATSAPP_NUMBER = "+51974864315"
 
