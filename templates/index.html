@@ -415,13 +415,41 @@
             <div style="display: flex; gap: 25px; padding: 30px; background: linear-gradient(135deg, rgba(184,66,55,.03) 0%, rgba(137,174,177,.03) 100%); border-radius: 12px; border-left: 4px solid #b84237;">
               <div style="font-size: 50px; min-width: 60px; display: flex; align-items: center; justify-content: center;">
                 <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Wrench/Llave Icon -->
-                  <path d="M 8 28 L 15 35 C 16.4 36.4 18.6 36.4 20 35 L 38 17 C 39.4 15.6 39.4 13.4 38 12 C 36.6 10.6 34.4 10.6 33 12 L 15 30" stroke="#b84237" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="38" cy="12" r="2.5" fill="#b84237"/>
+                  <!-- Triple Gear/Engranajes Icon -->
+                  <!-- Left Gear (blue) -->
+                  <circle cx="16" cy="28" r="8" stroke="#b84237" stroke-width="2" fill="none"/>
+                  <circle cx="16" cy="28" r="4.5" fill="none" stroke="#b84237" stroke-width="1.5"/>
+                  <!-- Gear teeth left -->
+                  <line x1="16" y1="19" x2="16" y2="16" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="16" y1="40" x2="16" y2="37" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="7" y1="28" x2="4" y2="28" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="25" y1="28" x2="22" y2="28" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="10" y1="22" x2="8" y2="20" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="22" y1="34" x2="24" y2="36" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="10" y1="34" x2="8" y2="36" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="22" y1="22" x2="24" y2="20" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  
+                  <!-- Top Right Gear (darker) -->
+                  <circle cx="34" cy="14" r="7" stroke="#b84237" stroke-width="2" fill="none"/>
+                  <circle cx="34" cy="14" r="3.5" fill="none" stroke="#b84237" stroke-width="1.5"/>
+                  <!-- Gear teeth top right -->
+                  <line x1="34" y1="6" x2="34" y2="3" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="34" y1="25" x2="34" y2="22" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="27" y1="14" x2="24" y2="14" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="41" y1="14" x2="44" y2="14" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  
+                  <!-- Bottom Right Gear (darker) -->
+                  <circle cx="34" cy="38" r="7" stroke="#b84237" stroke-width="2" fill="none"/>
+                  <circle cx="34" cy="38" r="3.5" fill="none" stroke="#b84237" stroke-width="1.5"/>
+                  <!-- Gear teeth bottom right -->
+                  <line x1="34" y1="30" x2="34" y2="27" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="34" y1="46" x2="34" y2="49" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="27" y1="38" x2="24" y2="38" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="41" y1="38" x2="44" y2="38" stroke="#b84237" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
               </div>
               <div>
-                <h4 style="font-family: 'Manrope', sans-serif; font-size: 18px; color: var(--paper); margin: 0 0 12px; letter-spacing: -.03em;">Llave en Mano</h4>
+                <h4 style="font-family: 'Manrope', sans-serif; font-size: 18px; color: var(--paper); margin: 0 0 12px; letter-spacing: -.03em;">Servicio Integrado</h4>
                 <p style="color: #9ba6a4; font-size: 14px; line-height: 1.6; margin: 0;">Diseño, fabricación, instalación y soporte en un solo flujo de trabajo integral.</p>
               </div>
             </div>
@@ -567,9 +595,71 @@
       document.getElementById('contactForm').reset();
     }
   </script>
-    <a class="footer-brand" href="#inicio">GANG LIAN<span>®</span></a>
-    <span>Espacios que elevan tu trabajo.</span>
-    <span>© 2026 Gang Lian Mining Group SAC</span>
+  <footer class="site-footer-compact" style="background: linear-gradient(135deg, rgba(17,23,25,.9) 0%, rgba(17,23,25,.95) 100%); border-top: 1px solid rgba(184,66,55,.15); padding: 30px 7.2%; margin-top: 100px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; max-width: 100%;">
+      
+      <!-- Left: Brand + Contact Info -->
+      <div style="display: flex; gap: 50px; align-items: flex-start; flex: 1; min-width: 400px;">
+        <!-- Brand -->
+        <div>
+          <a class="footer-brand" href="#inicio" style="display: block; margin-bottom: 12px;">GANG LIAN<span>®</span></a>
+          <p style="color: #9ba6a4; font-size: 12px; line-height: 1.6; margin: 0; max-width: 200px;">Soluciones integrales de equipamiento.</p>
+        </div>
+        
+        <!-- Contact Info - Inline -->
+        <div style="display: flex; gap: 30px;">
+          <div>
+            <p style="color: var(--paper); font-size: 11px; font-weight: 600; margin: 0 0 4px;">Email</p>
+            <a href="mailto:ventas@glmininggroup.pe" style="color: #89aeb1; font-size: 12px; text-decoration: none; transition: color .2s ease;" onmouseover="this.style.color='#b84237'" onmouseout="this.style.color='#89aeb1'">ventas@glmininggroup.pe</a>
+          </div>
+          <div>
+            <p style="color: var(--paper); font-size: 11px; font-weight: 600; margin: 0 0 4px;">Teléfono</p>
+            <a href="tel:+51974864315" style="color: #89aeb1; font-size: 12px; text-decoration: none; transition: color .2s ease;" onmouseover="this.style.color='#b84237'" onmouseout="this.style.color='#89aeb1'">+51 974 864 315</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right: Links + Social -->
+      <div style="display: flex; gap: 40px; align-items: flex-start;">
+        <!-- Quick Links -->
+        <div>
+          <h4 style="font-family: 'Manrope', sans-serif; font-size: 12px; color: var(--paper); margin: 0 0 12px; font-weight: 600; letter-spacing: -.03em; text-transform: uppercase;">Enlaces</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+            <li><a href="#inicio" style="color: #9ba6a4; font-size: 12px; text-decoration: none; transition: color .2s ease;" onmouseover="this.style.color='#b84237'" onmouseout="this.style.color='#9ba6a4'">Inicio</a></li>
+            <li><a href="#catalogo" style="color: #9ba6a4; font-size: 12px; text-decoration: none; transition: color .2s ease;" onmouseover="this.style.color='#b84237'" onmouseout="this.style.color='#9ba6a4'">Catálogo</a></li>
+            <li><a href="#nosotros" style="color: #9ba6a4; font-size: 12px; text-decoration: none; transition: color .2s ease;" onmouseover="this.style.color='#b84237'" onmouseout="this.style.color='#9ba6a4'">Nosotros</a></li>
+          </ul>
+        </div>
+        
+        <!-- Social Icons -->
+        <div>
+          <h4 style="font-family: 'Manrope', sans-serif; font-size: 12px; color: var(--paper); margin: 0 0 12px; font-weight: 600; letter-spacing: -.03em; text-transform: uppercase;">Síguenos</h4>
+          <div style="display: flex; gap: 10px;">
+            <a href="www.linkedin.com/in/gang-lian-mining" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(184,66,55,.1); border-radius: 6px; color: #b84237; text-decoration: none; transition: all .2s ease;" onmouseover="this.style.background='rgba(184,66,55,.2)'" onmouseout="this.style.background='rgba(184,66,55,.1)'" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 2.5 1 C 1.7 1 1 1.7 1 2.5 V 17.5 C 1 18.3 1.7 19 2.5 19 H 17.5 C 18.3 19 19 18.3 19 17.5 V 2.5 C 19 1.7 18.3 1 17.5 1 H 2.5 Z M 4 8 H 6.5 V 18 H 4 V 8 Z M 5.25 3 C 5.9 3 6.5 3.6 6.5 4.25 C 6.5 4.9 5.9 5.5 5.25 5.5 C 4.6 5.5 4 4.9 4 4.25 C 4 3.6 4.6 3 5.25 3 Z M 8 8 H 10.4 V 9.1 H 10.4 C 10.8 8.4 11.8 7.8 13.3 7.8 C 16.2 7.8 16.9 9.5 16.9 12 V 18 H 14.5 V 12.3 C 14.5 11 14.2 9.9 13.1 9.9 C 11.9 9.9 11.4 10.9 11.4 12 V 18 H 8 V 8 Z"/>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/share/1JUmJLsKRs/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(184,66,55,.1); border-radius: 6px; color: #b84237; text-decoration: none; transition: all .2s ease;" onmouseover="this.style.background='rgba(184,66,55,.2)'" onmouseout="this.style.background='rgba(184,66,55,.1)'" title="Facebook">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 10 0 C 4.5 0 0 4.5 0 10 C 0 15 3.7 19.1 8.4 19.9 V 12.9 H 5.9 V 10 H 8.4 V 7.8 C 8.4 5.4 9.9 4 12 4 C 13.1 4 14.3 4.2 14.3 4.2 V 6.6 H 13 C 11.7 6.6 11.3 7.3 11.3 8.2 V 10 H 14.2 L 13.7 12.9 H 11.3 V 19.9 C 16 19.1 19.6 15 19.6 10 C 20 4.5 15.5 0 10 0 Z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/gang40953/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: rgba(184,66,55,.1); border-radius: 6px; color: #b84237; text-decoration: none; transition: all .2s ease;" onmouseover="this.style.background='rgba(184,66,55,.2)'" onmouseout="this.style.background='rgba(184,66,55,.1)'" title="Instagram">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 10 1.8 C 12.6 1.8 12.9 1.8 13.8 1.8 C 14.6 1.8 15 1.8 15.3 1.9 C 15.9 2 16.4 2.2 16.8 2.6 C 17.2 3 17.4 3.5 17.5 4.1 C 17.5 4.4 17.5 4.8 17.5 5.6 C 17.5 6.5 17.5 6.8 17.5 7.4 L 17.5 10 C 17.5 12.6 17.5 12.9 17.4 13.8 C 17.3 14.6 17.1 15 16.7 15.4 C 16.3 15.8 15.8 16 15.2 16.1 C 14.9 16.1 14.5 16.1 13.7 16.1 C 12.8 16.1 12.5 16.1 11.9 16.1 L 10 16.1 C 7.4 16.1 7.1 16.1 6.2 16 C 5.4 15.9 5 15.7 4.6 15.3 C 4.2 14.9 4 14.4 3.9 13.8 C 3.9 13.5 3.9 13.1 3.9 12.3 C 3.9 11.4 3.9 11.1 3.9 10.5 L 3.9 10 C 3.9 7.4 3.9 7.1 4 6.2 C 4.1 5.4 4.3 5 4.7 4.6 C 5.1 4.2 5.6 4 6.2 3.9 C 6.5 3.9 6.9 3.9 7.7 3.9 C 8.6 3.9 8.9 3.9 9.5 3.9 L 10 3.9 Z M 10 5.5 C 7.8 5.5 6.1 7.2 6.1 9.4 C 6.1 11.6 7.8 13.3 10 13.3 C 12.2 13.3 13.9 11.6 13.9 9.4 C 13.9 7.2 12.2 5.5 10 5.5 Z M 10 11.8 C 8.6 11.8 7.5 10.7 7.5 9.3 C 7.5 7.9 8.6 6.8 10 6.8 C 11.4 6.8 12.5 7.9 12.5 9.3 C 12.5 10.7 11.4 11.8 10 11.8 Z M 14.1 5.3 C 14.6 5.3 15 4.9 15 4.4 C 15 3.9 14.6 3.5 14.1 3.5 C 13.6 3.5 13.2 3.9 13.2 4.4 C 13.2 4.9 13.6 5.3 14.1 5.3 Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom Bar -->
+    <div style="border-top: 1px solid rgba(184,66,55,.15); padding-top: 15px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+      <p style="color: #9ba6a4; font-size: 11px; margin: 0;">© 2026 Gang Lian Mining Group SAC. Todos los derechos reservados.</p>
+      <p style="color: #9ba6a4; font-size: 11px; margin: 0;">Ca. Ricardo Angulo 527, San Isidro, Lima</p>
+    </div>
   </footer>
 
   <!-- Modal de Producto -->
