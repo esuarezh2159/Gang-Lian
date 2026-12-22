@@ -83,11 +83,11 @@
         <!-- Single background image -->
         <div id="heroBgImage" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; transition: background-image 0.8s ease-in-out;"></div>
         
-        <!-- Blur effect layer - only left side -->
-        <div id="heroBgImageBlur" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(15px); transition: background-image 0.8s ease-in-out; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); z-index: 1;"></div>
+        <!-- Blur effect layer - with gradient effect from left to right -->
+        <div id="heroBgImageBlur" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(15px); transition: background-image 0.8s ease-in-out; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); z-index: 1; mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0) 100%);"></div>
         
-        <!-- Dark overlay gradient -->
-        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,23,25,0.7) 0%, rgba(17,23,25,0.3) 40%, rgba(17,23,25,0) 100%); z-index: 2;"></div>
+        <!-- Dark overlay gradient for text readability -->
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,23,25,0.7) 0%, rgba(17,23,25,0.4) 40%, rgba(17,23,25,0.1) 100%); z-index: 2;"></div>
       </div>
       {% endif %}
       
