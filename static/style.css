@@ -267,9 +267,33 @@
 
 /* ===== STATS GRID RESPONSIVE ===== */
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
-@media(max-width:1000px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; } }
-@media(max-width:768px) { .stats-grid { grid-template-columns: 1fr; gap: 20px; } }
-@media(max-width:680px) { .stats-grid { grid-template-columns: 1fr; gap: 20px; } }
+@media(max-width:1000px) { .stats-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 30px !important; } }
+@media(max-width:768px) { 
+  .stats-grid { 
+    grid-template-columns: repeat(2, 1fr) !important; 
+    gap: 25px !important; 
+    padding: 0 20px !important; 
+  }
+  /* Stats container parent */
+  .stats-grid + div,
+  div[style*="padding: 40px 0"] {
+    padding: 30px 15px !important;
+  }
+}
+@media(max-width:680px) { 
+  .stats-grid { 
+    grid-template-columns: repeat(2, 1fr) !important; 
+    gap: 20px !important; 
+    padding: 0 15px !important; 
+  }
+}
+@media(max-width:500px) { 
+  .stats-grid { 
+    grid-template-columns: 1fr !important; 
+    gap: 25px !important; 
+    padding: 0 20px !important; 
+  }
+}
 
 /* ===== PRODUCT IMAGE HEIGHTS REFINED ===== */
 @media(max-width:768px) { .product-image { height: 220px; } }
