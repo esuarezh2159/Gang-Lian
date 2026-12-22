@@ -243,3 +243,29 @@
 
 /* ===== SERVICE STRIP REFINED AT 1000px ===== */
 @media(max-width:1000px) { .service-item { min-height: 48px; padding: 10px 0 10px 12px; font-size: 12px; } }
+
+
+/* ===== MOBILE MENU TOGGLE ===== */
+.mobile-menu-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:6px;z-index:1001}
+.mobile-menu-toggle span{width:24px;height:2.5px;background:#f0f2ef;transition:all .3s ease;border-radius:2px}
+.mobile-menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(10px, 10px)}
+.mobile-menu-toggle.active span:nth-child(2){opacity:0}
+.mobile-menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(7px, -7px)}
+
+@media(max-width:680px){
+  .mobile-menu-toggle{display:flex}
+  .main-nav{position:absolute;top:70px;left:0;right:0;background:rgba(17,23,25,.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(137,174,177,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0}
+  .main-nav.active{max-height:400px;padding:20px 0}
+  .nav-link{padding:15px 20px;border-bottom:1px solid rgba(137,174,177,.1);font-size:14px}
+  .nav-dropdown .dropdown-menu{position:static;transform:none;opacity:1;visibility:visible;background:rgba(17,23,25,.5);border:none;border-radius:0;min-width:auto;padding:10px 20px 10px 40px;margin-top:0;box-shadow:none;backdrop-filter:none}
+  .nav-dropdown:hover .dropdown-menu{background:rgba(17,23,25,.5)}
+  .dropdown-item{padding:10px 0;border:none;border-left:none}
+  .dropdown-item:hover{background:transparent;border-left-color:transparent;padding-left:0}
+}
+
+
+/* ===== HEADER REFINEMENTS FOR MOBILE MENU ===== */
+@media(max-width:680px){
+  .header-container{justify-content:space-between}
+  .header-cta{order:3;margin-left:auto}
+}
