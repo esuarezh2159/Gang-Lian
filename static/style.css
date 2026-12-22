@@ -589,6 +589,20 @@ main{position:relative;z-index:1}
     grid-template-columns: 2fr !important;
     gap: 15px !important;
   }
+  /* Flex items in Nosotros section */
+  .statement > div > div[style*="display: flex"] {
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 0 20px !important;
+  }
+  .statement > div > div > div[style*="display: flex"] {
+    flex-direction: row !important;
+    gap: 15px !important;
+  }
+  .statement > div > div > div[style*="display: flex"] > div:first-child {
+    min-width: 50px !important;
+    flex-shrink: 0;
+  }
   .statement h2 {
     font-size: clamp(32px, 5vw, 48px) !important;
   }
@@ -613,11 +627,32 @@ main{position:relative;z-index:1}
   .statement > div > div[style*="grid-template-columns"] {
     gap: 20px !important;
   }
+  /* Flex items in Nosotros section for mobile */
+  .statement > div > div[style*="display: flex"] {
+    flex-direction: column !important;
+    gap: 18px !important;
+    padding: 0 15px !important;
+  }
+  .statement > div > div > div[style*="display: flex"] {
+    flex-direction: row !important;
+    gap: 12px !important;
+  }
+  .statement > div > div > div[style*="display: flex"] > div:first-child {
+    min-width: 48px !important;
+    flex-shrink: 0;
+  }
   .statement h2 {
     font-size: clamp(28px, 4vw, 40px) !important;
     margin: 25px 0 15px !important;
   }
   .statement h3 {
     font-size: clamp(20px, 4vw, 28px) !important;
+  }
+  .statement h4 {
+    font-size: 15px !important;
+  }
+  .statement p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
   }
 }
