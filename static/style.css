@@ -646,6 +646,18 @@ main{position:relative;z-index:1}
     padding: 0 15px !important;
   }
 
+  /* ===== BUTTON AT 768px ===== */
+  .statement-bottom .button {
+    width: auto !important;
+    padding: 14px 32px !important;
+    font-size: 14px !important;
+  }
+
+  .statement-bottom .button-primary {
+    background: #b84237 !important;
+    color: #f0f2ef !important;
+  }
+
   /* ===== FOOTER COMPACT CONTENT ===== */
   .site-footer-compact {
     padding: 18px 20px !important;
@@ -803,6 +815,25 @@ main{position:relative;z-index:1}
     margin: 0 0 20px !important;
     max-width: 100% !important;
     padding: 0 10px !important;
+  }
+
+  /* ===== BUTTON RESPONSIVE AT 680px ===== */
+  .statement-bottom .button {
+    width: 100% !important;
+    max-width: 280px !important;
+    padding: 14px 20px !important;
+    font-size: 13px !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+  }
+
+  .statement-bottom .button-primary {
+    background: #b84237 !important;
+    color: #f0f2ef !important;
+    border: none !important;
   }
 
   /* ===== FOOTER COMPACT CONTENT ===== */
