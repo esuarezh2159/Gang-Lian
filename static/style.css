@@ -567,6 +567,7 @@ main{position:relative;z-index:1}
     margin-left: 0 !important;
     margin-right: 0 !important;
     overflow-x: hidden;
+    box-sizing: border-box;
   }
   .statement > div > div[style*="max-width: 1200px"] {
     max-width: 100% !important;
@@ -577,31 +578,21 @@ main{position:relative;z-index:1}
     margin-left: auto !important;
     margin-right: auto !important;
   }
+  /* Grid 2x2 → 1 col */
   .statement > div > div[style*="grid-template-columns: repeat(2"] {
     grid-template-columns: 1fr !important;
-    gap: 25px !important;
+    gap: 20px !important;
+    padding: 0 20px !important;
   }
+  /* Grid 3 col → 1 col */
   .statement > div > div[style*="grid-template-columns: repeat(3"] {
     grid-template-columns: 1fr !important;
     gap: 25px !important;
   }
+  /* Grid 4 col → 2 col */
   .statement > div > div[style*="grid-template-columns: repeat(4"] {
     grid-template-columns: 2fr !important;
     gap: 15px !important;
-  }
-  /* Flex items in Nosotros section */
-  .statement > div > div[style*="display: flex"] {
-    flex-direction: column !important;
-    gap: 20px !important;
-    padding: 0 20px !important;
-  }
-  .statement > div > div > div[style*="display: flex"] {
-    flex-direction: row !important;
-    gap: 15px !important;
-  }
-  .statement > div > div > div[style*="display: flex"] > div:first-child {
-    min-width: 50px !important;
-    flex-shrink: 0;
   }
   .statement h2 {
     font-size: clamp(32px, 5vw, 48px) !important;
@@ -612,6 +603,9 @@ main{position:relative;z-index:1}
   .statement h4 {
     font-size: 16px !important;
   }
+  .statement p {
+    font-size: 14px !important;
+  }
 }
 
 @media(max-width:680px) {
@@ -620,26 +614,28 @@ main{position:relative;z-index:1}
   }
   .statement > div {
     padding: 18px !important;
+    box-sizing: border-box;
+  }
+  .statement > div > div {
+    box-sizing: border-box;
   }
   .statement > div > div[style*="max-width: 1200px"] {
     padding: 0 15px !important;
   }
-  .statement > div > div[style*="grid-template-columns"] {
-    gap: 20px !important;
-  }
-  /* Flex items in Nosotros section for mobile */
-  .statement > div > div[style*="display: flex"] {
-    flex-direction: column !important;
+  /* Grid 2x2 → 1 col */
+  .statement > div > div[style*="grid-template-columns: repeat(2"] {
+    grid-template-columns: 1fr !important;
     gap: 18px !important;
     padding: 0 15px !important;
   }
-  .statement > div > div > div[style*="display: flex"] {
-    flex-direction: row !important;
-    gap: 12px !important;
+  /* Grid 3 col → 1 col */
+  .statement > div > div[style*="grid-template-columns: repeat(3"] {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
   }
-  .statement > div > div > div[style*="display: flex"] > div:first-child {
-    min-width: 48px !important;
-    flex-shrink: 0;
+  /* Flex items in Nosotros section for mobile */
+  .statement > div > div[style*="display: flex"] {
+    padding: 0 15px !important;
   }
   .statement h2 {
     font-size: clamp(28px, 4vw, 40px) !important;
