@@ -77,15 +77,22 @@
 
   <main>
     <section class="hero" id="inicio" style="position: relative; overflow: hidden;">
-      <!-- Background Image with Blur (Rotating Carousel) -->
+      <!-- Background Image with Split Effect: Blurred Left, Clear Right -->
       {% if hero_images %}
       <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;">
-        <div id="heroBgImage" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(10px) brightness(0.35); transition: background-image 0.8s ease-in-out;"></div>
+        <!-- Single background image -->
+        <div id="heroBgImage" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; transition: background-image 0.8s ease-in-out;"></div>
+        
+        <!-- Blur effect layer - only left side -->
+        <div id="heroBgImageBlur" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(15px); transition: background-image 0.8s ease-in-out; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); z-index: 1;"></div>
+        
+        <!-- Dark overlay gradient -->
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,23,25,0.7) 0%, rgba(17,23,25,0.3) 40%, rgba(17,23,25,0) 100%); z-index: 2;"></div>
       </div>
       {% endif %}
       
       <!-- Content Overlay -->
-      <div style="position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 60px 7.2%; min-height: 630px;">
+      <div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 60px 7.2%; min-height: 630px;">
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span> DISEÑO QUE SE ADAPTA A SUS NECESIDADES</span>
           <h1>Un mejor espacio.<br><span>Una mejor forma</span><br>de trabajar.</h1>
@@ -170,14 +177,17 @@
           }
           
           const bgDiv = document.getElementById('heroBgImage');
-          if (bgDiv) {
+          const bgDivBlur = document.getElementById('heroBgImageBlur');
+          
+          if (bgDiv && bgDivBlur) {
             const imageUrl = heroImages[heroCurrentIndex].url;
             const imageName = heroImages[heroCurrentIndex].name;
             console.log(`📸 [${heroCurrentIndex}] Switching to: ${imageName} → ${imageUrl}`);
             bgDiv.style.backgroundImage = `url('${imageUrl}')`;
-            console.log(`✅ Background image URL set`);
+            bgDivBlur.style.backgroundImage = `url('${imageUrl}')`;
+            console.log(`✅ Background image updated`);
           } else {
-            console.error('❌ heroBgImage element not found');
+            console.error('❌ heroBgImage or heroBgImageBlur element not found');
           }
           
           // Actualizar indicadores

@@ -829,3 +829,37 @@ main{position:relative;z-index:1}
     font-size: 11px !important;
   }
 }
+
+
+/* ===== HERO SPLIT BACKGROUND EFFECT ===== */
+/* Desktop: 50% blur on left, 50% clear on right */
+@media(min-width:769px) {
+  #heroBgImageBlur {
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%) !important;
+    filter: blur(15px) !important;
+  }
+}
+
+/* Tablet: 60% blur on left, 40% clear on right */
+@media(max-width:768px) {
+  #heroBgImageBlur {
+    clip-path: polygon(0 0, 60% 0, 60% 100%, 0 100%) !important;
+    filter: blur(12px) !important;
+  }
+  
+  #heroBgImage {
+    filter: brightness(0.5) !important;
+  }
+}
+
+/* Mobile: Full blur with strong overlay */
+@media(max-width:680px) {
+  #heroBgImageBlur {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
+    filter: blur(10px) !important;
+  }
+  
+  #heroBgImage {
+    filter: brightness(0.35) !important;
+  }
+}
