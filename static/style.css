@@ -831,24 +831,13 @@ main{position:relative;z-index:1}
 }
 
 
-/* ===== HERO SPLIT BACKGROUND EFFECT WITH GRADIENT BLUR ===== */
-/* Desktop: 50% blur with gradient fade to clear */
+/* ===== HERO SMOOTH GRADIENT BLUR EFFECT ===== */
+/* Desktop: Smooth gradient blur fade from left to right */
 @media(min-width:769px) {
   #heroBgImageBlur {
-    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%) !important;
-    filter: blur(15px) !important;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0) 100%) !important;
-    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0) 100%) !important;
-  }
-}
-
-/* Tablet: 60% blur area with smooth gradient fade */
-@media(max-width:768px) {
-  #heroBgImageBlur {
-    clip-path: polygon(0 0, 70% 0, 70% 100%, 0 100%) !important;
-    filter: blur(12px) !important;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 100%) !important;
-    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 100%) !important;
+    filter: blur(22px) !important;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 75%) !important;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 75%) !important;
   }
   
   #heroBgImage {
@@ -856,13 +845,25 @@ main{position:relative;z-index:1}
   }
 }
 
-/* Mobile: Full blur with gradient fade effect */
+/* Tablet: Stronger blur and adjusted gradient */
+@media(max-width:768px) {
+  #heroBgImageBlur {
+    filter: blur(18px) !important;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0) 85%) !important;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 35%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0) 85%) !important;
+  }
+  
+  #heroBgImage {
+    filter: brightness(0.45) !important;
+  }
+}
+
+/* Mobile: Full screen blur with smooth fade */
 @media(max-width:680px) {
   #heroBgImageBlur {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
-    filter: blur(10px) !important;
-    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%) !important;
-    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0) 100%) !important;
+    filter: blur(15px) !important;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0) 100%) !important;
+    mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.2) 70%, rgba(0,0,0,0) 100%) !important;
   }
   
   #heroBgImage {

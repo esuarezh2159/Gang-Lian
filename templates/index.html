@@ -77,17 +77,17 @@
 
   <main>
     <section class="hero" id="inicio" style="position: relative; overflow: hidden;">
-      <!-- Background Image with Split Effect: Blurred Left, Clear Right -->
+      <!-- Background Image with Smooth Gradient Blur Effect -->
       {% if hero_images %}
       <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;">
-        <!-- Single background image -->
-        <div id="heroBgImage" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; transition: background-image 0.8s ease-in-out;"></div>
+        <!-- Base clear image -->
+        <div id="heroBgImage" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; transition: background-image 0.8s ease-in-out; filter: brightness(0.4);"></div>
         
-        <!-- Blur effect layer - with gradient effect from left to right -->
-        <div id="heroBgImageBlur" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(15px); transition: background-image 0.8s ease-in-out; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); z-index: 1; mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0) 100%);"></div>
+        <!-- Blurred overlay with smooth gradient fade -->
+        <div id="heroBgImageBlur" style="position: absolute; inset: 0; background-image: url('{{ hero_images[0].url }}'); background-size: cover; background-position: center; filter: blur(20px); transition: background-image 0.8s ease-in-out; -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 70%); mask-image: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 30%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 70%); z-index: 1;"></div>
         
         <!-- Dark overlay gradient for text readability -->
-        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,23,25,0.7) 0%, rgba(17,23,25,0.4) 40%, rgba(17,23,25,0.1) 100%); z-index: 2;"></div>
+        <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,23,25,0.6) 0%, rgba(17,23,25,0.3) 50%, rgba(17,23,25,0) 100%); z-index: 2;"></div>
       </div>
       {% endif %}
       
