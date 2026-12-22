@@ -538,15 +538,6 @@ main{position:relative;z-index:1}
 
 
 @media(max-width:768px) {
-  .statement > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
-  .statement > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
-  .statement > div > div[style*="grid-template-columns: repeat(2"] {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 20px !important;
-    padding: 20px !important;
-    grid-template-columns: unset !important;
-  }
   .statement > div {
     padding: 0 !important;
     max-width: 100vw !important;
@@ -575,9 +566,9 @@ main{position:relative;z-index:1}
   }
   
   /* ALL grids 2x2 → 1 col (Quiénes somos values) */
-  .statement > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
-  .statement > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
-  .statement > div > div[style*="grid-template-columns: repeat(2"] {
+  .statement > div > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
+  .statement > div > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
+  .statement > div > div > div[style*="grid-template-columns: repeat(2"] {
     display: flex !important;
     flex-direction: column !important;
     gap: 20px !important;
@@ -586,7 +577,7 @@ main{position:relative;z-index:1}
   }
   
   /* Grid 3 col → 1 col */
-  .statement > div > div[style*="grid-template-columns: repeat(3"] {
+  .statement > div > div > div[style*="grid-template-columns: repeat(3"] {
     display: flex !important;
     flex-direction: column !important;
     gap: 20px !important;
@@ -641,10 +632,10 @@ main{position:relative;z-index:1}
     padding: 20px 0 !important;
   }
   /* FORCE 2x2 grids to 1 column at 680px */
-  .statement > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
-  .statement > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
-  .statement > div > div[style*="grid-template-columns: repeat(2"],
-  .statement > div > div[style*="grid-template-columns:repeat(2"] {
+  .statement > div > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
+  .statement > div > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
+  .statement > div > div > div[style*="grid-template-columns: repeat(2"],
+  .statement > div > div > div[style*="grid-template-columns:repeat(2"] {
     display: flex !important;
     flex-direction: column !important;
     gap: 15px !important;
@@ -675,8 +666,8 @@ main{position:relative;z-index:1}
   }
   
   /* ALL grids 2x2 → 1 col */
-  .statement > div > div[style*="grid-template-columns: repeat(2"],
-  .statement > div > div[style*="grid-template-columns: repeat(2 "] {
+  .statement > div > div > div[style*="grid-template-columns: repeat(2"],
+  .statement > div > div > div[style*="grid-template-columns: repeat(2 "] {
     display: flex !important;
     flex-direction: column !important;
     gap: 15px !important;
@@ -684,8 +675,8 @@ main{position:relative;z-index:1}
     grid-template-columns: unset !important;
   }
   
-  /* Grid 3 col → 1 col */
-  .statement > div > div[style*="grid-template-columns: repeat(3"] {
+  /* Grid 3 col → 1 col (Culture cards) */
+  .statement > div > div > div[style*="grid-template-columns: repeat(3"] {
     display: flex !important;
     flex-direction: column !important;
     gap: 15px !important;
@@ -733,5 +724,20 @@ main{position:relative;z-index:1}
     font-size: 13px !important;
     line-height: 1.6 !important;
     padding: 0 15px !important;
+  }
+
+  /* ===== FOOTER GRID OVERRIDE ===== */
+  .site-footer-compact > div:first-child {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 16px 15px !important;
+  }
+
+  /* ===== PRODUCT MODAL OVERRIDE ===== */
+  .modal-content {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 20px !important;
+    max-width: 95vw !important;
   }
 }
