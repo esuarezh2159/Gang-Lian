@@ -801,12 +801,19 @@ main{position:relative;z-index:1}
   .statement-bottom {
     padding: 20px 15px !important;
     margin-top: 20px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
   }
   
   .statement-bottom h3 {
     font-size: 20px !important;
     margin: 0 0 15px !important;
     line-height: 1.3 !important;
+    padding: 0 10px !important;
   }
   
   .statement-bottom p {
@@ -819,8 +826,8 @@ main{position:relative;z-index:1}
 
   /* ===== BUTTON RESPONSIVE AT 680px ===== */
   .statement-bottom .button {
-    width: 100% !important;
-    max-width: 280px !important;
+    width: calc(100% - 40px) !important;
+    max-width: 260px !important;
     padding: 14px 20px !important;
     font-size: 13px !important;
     display: inline-flex !important;
@@ -828,12 +835,21 @@ main{position:relative;z-index:1}
     align-items: center !important;
     gap: 8px !important;
     white-space: nowrap !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
   }
 
   .statement-bottom .button-primary {
     background: #b84237 !important;
     color: #f0f2ef !important;
     border: none !important;
+  }
+  
+  /* Force statement section to not overflow */
+  .statement {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
   }
 
   /* ===== FOOTER COMPACT CONTENT ===== */
