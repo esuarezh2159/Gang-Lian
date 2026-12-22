@@ -517,125 +517,171 @@ main{position:relative;z-index:1}
     padding: 30px 0 !important;
   }
   .statement > div {
-    padding: 20px !important;
+    padding: 0 !important;
     max-width: 100vw !important;
     overflow-x: hidden;
+    box-sizing: border-box;
   }
   .statement > div > div {
     max-width: 100% !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
     overflow-x: hidden;
     box-sizing: border-box;
+    width: 100%;
   }
+  
+  /* Max-width containers */
   .statement > div > div[style*="max-width: 1200px"] {
-    max-width: 100% !important;
-    padding: 0 20px !important;
+    max-width: 100vw !important;
+    padding: 20px !important;
+    margin: 0 auto !important;
   }
   .statement > div > div[style*="max-width: 900px"] {
-    max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-  /* Grid 2x2 → 1 col */
-  .statement > div > div[style*="grid-template-columns: repeat(2"] {
-    grid-template-columns: 1fr !important;
-    gap: 20px !important;
+    max-width: 100vw !important;
+    margin: 0 auto !important;
     padding: 0 20px !important;
   }
-  /* Flex items within grid 2x2 (Por qué elegirnos cards) */
-  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] {
-    gap: 15px !important;
+  
+  /* ALL grids 2x2 → 1 col (Quiénes somos values) */
+  .statement > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
+  .statement > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
+  .statement > div > div[style*="grid-template-columns: repeat(2"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
     padding: 20px !important;
-    min-width: 0 !important;
-    box-sizing: border-box;
+    grid-template-columns: unset !important;
   }
-  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:first-child {
-    min-width: 50px !important;
-    flex-shrink: 0;
-    max-width: 50px;
-  }
-  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:last-child {
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
+  
   /* Grid 3 col → 1 col */
   .statement > div > div[style*="grid-template-columns: repeat(3"] {
-    grid-template-columns: 1fr !important;
-    gap: 25px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    grid-template-columns: unset !important;
   }
-  /* Grid 4 col → 2 col */
-  .statement > div > div[style*="grid-template-columns: repeat(4"] {
-    grid-template-columns: 2fr !important;
+  
+  /* Flex items - ensure no overflow */
+  .statement > div > div > div[style*="display: flex"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
     gap: 15px !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
   }
+  
+  /* Icons in flex items */
+  .statement > div > div > div[style*="display: flex"] > div:first-child {
+    min-width: auto !important;
+    flex-shrink: 0;
+    padding-right: 0 !important;
+  }
+  
+  /* Text content in flex items */
+  .statement > div > div > div[style*="display: flex"] > div:last-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  
   .statement h2 {
     font-size: clamp(32px, 5vw, 48px) !important;
+    padding: 0 20px !important;
   }
   .statement h3 {
     font-size: clamp(24px, 5vw, 36px) !important;
+    padding: 0 20px !important;
   }
   .statement h4 {
     font-size: 16px !important;
   }
   .statement p {
     font-size: 14px !important;
+    padding: 0 20px !important;
   }
 }
 
 @media(max-width:680px) {
   .statement {
-    padding: 25px 0 !important;
+    padding: 20px 0 !important;
   }
   .statement > div {
-    padding: 18px !important;
+    padding: 0 !important;
     box-sizing: border-box;
+    overflow-x: hidden;
   }
   .statement > div > div {
     box-sizing: border-box;
+    padding: 0 !important;
+    max-width: 100vw !important;
+    width: 100%;
   }
+  
+  /* Max-width containers */
   .statement > div > div[style*="max-width: 1200px"] {
+    max-width: 100vw !important;
+    padding: 15px !important;
+  }
+  .statement > div > div[style*="max-width: 900px"] {
+    max-width: 100vw !important;
     padding: 0 15px !important;
   }
-  /* Grid 2x2 → 1 col */
-  .statement > div > div[style*="grid-template-columns: repeat(2"] {
-    grid-template-columns: 1fr !important;
-    gap: 18px !important;
-    padding: 0 15px !important;
+  
+  /* ALL grids 2x2 → 1 col */
+  .statement > div > div[style*="grid-template-columns: repeat(2"],
+  .statement > div > div[style*="grid-template-columns: repeat(2 "] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    padding: 15px !important;
+    grid-template-columns: unset !important;
   }
-  /* Flex items within grid 2x2 (Por qué elegirnos cards) */
-  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] {
-    gap: 12px !important;
-    padding: 18px !important;
-    min-width: 0 !important;
-    box-sizing: border-box;
-  }
-  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:first-child {
-    min-width: 48px !important;
-    flex-shrink: 0;
-    max-width: 48px;
-  }
-  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:last-child {
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
+  
   /* Grid 3 col → 1 col */
   .statement > div > div[style*="grid-template-columns: repeat(3"] {
-    grid-template-columns: 1fr !important;
-    gap: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    grid-template-columns: unset !important;
   }
-  /* Flex items in Nosotros section for mobile */
-  .statement > div > div[style*="display: flex"] {
-    padding: 0 15px !important;
+  
+  /* Flex items - ensure no overflow */
+  .statement > div > div > div[style*="display: flex"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    width: 100%;
+    box-sizing: border-box;
   }
+  
+  /* Icons in flex items */
+  .statement > div > div > div[style*="display: flex"] > div:first-child {
+    min-width: auto !important;
+    flex-shrink: 0;
+  }
+  
+  /* Text content in flex items */
+  .statement > div > div > div[style*="display: flex"] > div:last-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  
   .statement h2 {
     font-size: clamp(28px, 4vw, 40px) !important;
-    margin: 25px 0 15px !important;
+    padding: 0 15px !important;
+    margin: 20px 0 15px !important;
   }
   .statement h3 {
     font-size: clamp(20px, 4vw, 28px) !important;
+    padding: 0 15px !important;
   }
   .statement h4 {
     font-size: 15px !important;
@@ -643,5 +689,6 @@ main{position:relative;z-index:1}
   .statement p {
     font-size: 13px !important;
     line-height: 1.6 !important;
+    padding: 0 15px !important;
   }
 }
