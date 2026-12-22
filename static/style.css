@@ -538,8 +538,14 @@ main{position:relative;z-index:1}
 
 
 @media(max-width:768px) {
-  .statement {
-    padding: 30px 0 !important;
+  .statement > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
+  .statement > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
+  .statement > div > div[style*="grid-template-columns: repeat(2"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 20px !important;
+    grid-template-columns: unset !important;
   }
   .statement > div {
     padding: 0 !important;
@@ -590,12 +596,12 @@ main{position:relative;z-index:1}
   /* Flex items - ensure no overflow */
   .statement > div > div > div[style*="display: flex"] {
     display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 15px !important;
+    gap: 12px !important;
     padding: 0 !important;
     min-width: 0 !important;
     width: 100%;
     box-sizing: border-box;
+    flex-wrap: wrap;
   }
   
   /* Icons in flex items */
@@ -633,6 +639,18 @@ main{position:relative;z-index:1}
 @media(max-width:680px) {
   .statement {
     padding: 20px 0 !important;
+  }
+  /* FORCE 2x2 grids to 1 column at 680px */
+  .statement > div > div[style*="grid-template-columns: repeat(2, 1fr)"],
+  .statement > div > div[style*="grid-template-columns: repeat(2 , 1fr)"],
+  .statement > div > div[style*="grid-template-columns: repeat(2"],
+  .statement > div > div[style*="grid-template-columns:repeat(2"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    padding: 15px !important;
+    grid-template-columns: unset !important;
+    overflow: visible !important;
   }
   .statement > div {
     padding: 0 !important;
@@ -677,12 +695,12 @@ main{position:relative;z-index:1}
   /* Flex items - ensure no overflow */
   .statement > div > div > div[style*="display: flex"] {
     display: flex !important;
-    flex-wrap: wrap !important;
     gap: 12px !important;
     padding: 0 !important;
     min-width: 0 !important;
     width: 100%;
     box-sizing: border-box;
+    flex-wrap: wrap;
   }
   
   /* Icons in flex items */
