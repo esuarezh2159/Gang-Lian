@@ -254,8 +254,9 @@
 
 @media(max-width:768px){
   .mobile-menu-toggle{display:flex}
-  .main-nav{position:absolute;top:70px;left:0;right:0;background:rgba(17,23,25,.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(137,174,177,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0;width:100%}
-  .main-nav.active{max-height:400px;padding:20px 0}
+  .main-nav{position:fixed;top:70px;left:0;right:0;bottom:0;background:rgba(17,23,25,.99);flex-direction:column;gap:0;border-bottom:1px solid rgba(137,174,177,.2);max-height:calc(100vh - 70px);overflow-y:auto;transition:all .3s ease;padding:0;width:100%;z-index:998}
+  .main-nav{display:none}
+  .main-nav.active{display:flex;max-height:calc(100vh - 70px);padding:0}
   .nav-link{padding:15px 20px;border-bottom:1px solid rgba(137,174,177,.1);font-size:14px}
   .nav-dropdown .dropdown-menu{position:static;transform:none;opacity:1;visibility:visible;background:rgba(17,23,25,.5);border:none;border-radius:0;min-width:auto;padding:10px 20px 10px 40px;margin-top:0;box-shadow:none;backdrop-filter:none}
   .nav-dropdown:hover .dropdown-menu{background:rgba(17,23,25,.5)}
@@ -265,8 +266,9 @@
 
 @media(max-width:680px){
   .mobile-menu-toggle{display:flex}
-  .main-nav{position:absolute;top:70px;left:0;right:0;background:rgba(17,23,25,.98);flex-direction:column;gap:0;border-bottom:1px solid rgba(137,174,177,.2);max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0;width:100%;justify-content:flex-start}
-  .main-nav.active{max-height:500px;padding:0;padding-bottom:20px}
+  .main-nav{position:fixed;top:70px;left:0;right:0;bottom:0;background:rgba(17,23,25,.99);flex-direction:column;gap:0;border-bottom:1px solid rgba(137,174,177,.2);max-height:calc(100vh - 70px);overflow-y:auto;transition:all .3s ease;padding:0;width:100%;z-index:998}
+  .main-nav{display:none}
+  .main-nav.active{display:flex;max-height:calc(100vh - 70px);padding:20px 0}
   .nav-link{padding:15px 20px;border-bottom:1px solid rgba(137,174,177,.1);font-size:14px;display:flex;align-items:center;width:100%}
   .nav-label{display:block}
   .nav-arrow{display:none}
@@ -296,4 +298,12 @@
   .header-container{padding:0 10px}
   .header-cta{padding:6px 10px;font-size:9px}
   .brand{width:120px;height:45px}
+}
+
+
+/* ===== Z-INDEX AND MENU OVERLAY FIX ===== */
+main{position:relative;z-index:1}
+@media(max-width:768px){
+  main{position:relative;z-index:1}
+  .site-footer{position:relative;z-index:1}
 }
