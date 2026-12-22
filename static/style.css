@@ -545,6 +545,22 @@ main{position:relative;z-index:1}
     gap: 20px !important;
     padding: 0 20px !important;
   }
+  /* Flex items within grid 2x2 (Por qué elegirnos cards) */
+  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] {
+    gap: 15px !important;
+    padding: 20px !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:first-child {
+    min-width: 50px !important;
+    flex-shrink: 0;
+    max-width: 50px;
+  }
+  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:last-child {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
   /* Grid 3 col → 1 col */
   .statement > div > div[style*="grid-template-columns: repeat(3"] {
     grid-template-columns: 1fr !important;
@@ -588,6 +604,22 @@ main{position:relative;z-index:1}
     grid-template-columns: 1fr !important;
     gap: 18px !important;
     padding: 0 15px !important;
+  }
+  /* Flex items within grid 2x2 (Por qué elegirnos cards) */
+  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] {
+    gap: 12px !important;
+    padding: 18px !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:first-child {
+    min-width: 48px !important;
+    flex-shrink: 0;
+    max-width: 48px;
+  }
+  .statement > div > div[style*="grid-template-columns: repeat(2"] > div[style*="display: flex"] > div:last-child {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   /* Grid 3 col → 1 col */
   .statement > div > div[style*="grid-template-columns: repeat(3"] {
