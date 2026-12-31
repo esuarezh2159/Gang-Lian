@@ -139,17 +139,51 @@ def load_catalog_data():
 
 
 def whatsapp_url(product_name, product_description=""):
-    """Genera URL de WhatsApp con mensaje del producto"""
-    if product_description:
-        description_text = product_description
-        if 'Descripción:' in description_text:
-            description_text = description_text.split('Descripción:')[1].split('Características')[0].strip()
-        message = f"¡Hola! Me interesa este producto:\n\n📦 *{product_name}*\n\n{description_text}\n\n¿Pueden ayudarme con más información?"
-    else:
-        message = f"¡Hola! Me interesa recibir información sobre {product_name}. ¿Pueden ayudarme?"
+    """Genera URL de WhatsApp con mensaje del producto formateado"""
+    def get_section(text, start, ends):
+        if start not in text:
+            return ''
+        section = text.split(start)[1]
+        for end in ends:
+            if end in section:
+                section = section.split(end)[0]
+        return section.strip()
 
-    encoded_message = quote(message)
-    return f"https://wa.me/{WHATSAPP_NUMBER.replace('+', '')}?text={encoded_message}"
+    if product_description:
+        raw = product_description
+        descripcion = get_section(raw, 'Descripción:', ['Usos:', 'Características:', 'Especificaciones:'])
+        usos        = get_section(raw, 'Usos:',        ['Características:', 'Especificaciones:', 'Diseños'])
+        caract      = get_section(raw, 'Características:', ['Especificaciones:', 'Usos:', 'Diseños'])
+        specs       = get_section(raw, 'Especificaciones:', ['Usos:', 'Características:', 'Diseños'])
+
+        lines = [
+            "🏢 *GANG LIAN — Consulta de Producto*",
+            "━━━━━━━━━━━━━━━━━━━━",
+            f"📦 *{product_name}*",
+        ]
+        if descripcion:
+            lines += ["", "📋 *Descripción*", descripcion]
+        if usos:
+            lines += ["", "✅ *Usos*", usos]
+        if caract:
+            lines += ["", "⚙️ *Características*", caract]
+        if specs:
+            lines += ["", "📐 *Especificaciones*", specs]
+        lines += [
+            "",
+            "━━━━━━━━━━━━━━━━━━━━",
+            "💬 Hola, me interesa este producto. ¿Podrían brindarme más información sobre disponibilidad y precio?",
+        ]
+        message = "\n".join(lines)
+    else:
+        message = (
+            f"🏢 *GANG LIAN — Consulta de Producto*\n"
+            f"━━━━━━━━━━━━━━━━━━━━\n"
+            f"📦 *{product_name}*\n\n"
+            f"💬 Hola, me interesa este producto. ¿Podrían brindarme más información sobre disponibilidad y precio?"
+        )
+
+    return f"https://wa.me/{WHATSAPP_NUMBER.replace('+', '')}?text={quote(message)}"
 
 
 def get_latest_products(catalog_data, limit=4):

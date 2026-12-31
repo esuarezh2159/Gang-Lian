@@ -800,23 +800,64 @@
     function generateWhatsAppUrl(productName, productDescription) {
       const whatsappNumber = "51974864315";
       let message = "";
-      
+
       if (productDescription) {
-        // Extraer características de la descripción
-        let description = productDescription;
-        if (description.includes('Descripción:')) {
-          description = description.split('Descripción:')[1].split('Características')[0].trim();
+        const raw = productDescription;
+
+        // Extraer secciones del info.txt
+        const getSection = (text, start, ends) => {
+          if (!text.includes(start)) return '';
+          let section = text.split(start)[1];
+          for (const end of ends) {
+            if (section.includes(end)) section = section.split(end)[0];
+          }
+          return section.trim();
+        };
+
+        const descripcion = getSection(raw, 'Descripción:', ['Usos:', 'Características:', 'Especificaciones:']);
+        const usos       = getSection(raw, 'Usos:',        ['Características:', 'Especificaciones:', 'Diseños']);
+        const caract     = getSection(raw, 'Características:', ['Especificaciones:', 'Usos:', 'Diseños']);
+        const specs      = getSection(raw, 'Especificaciones:', ['Usos:', 'Características:', 'Diseños']);
+
+        let lines = [];
+        lines.push(`🏢 *GANG LIAN — Consulta de Producto*`);
+        lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+        lines.push(`📦 *${productName}*`);
+
+        if (descripcion) {
+          lines.push(``);
+          lines.push(`📋 *Descripción*`);
+          lines.push(descripcion);
         }
-        
-        // Crear mensaje con características
-        message = `¡Hola! Me interesa este producto:\n\n${productName}\n\n${description}\n\n¿Pueden ayudarme con más información?`;
+
+        if (usos) {
+          lines.push(``);
+          lines.push(`✅ *Usos*`);
+          lines.push(usos);
+        }
+
+        if (caract) {
+          lines.push(``);
+          lines.push(`⚙️ *Características*`);
+          lines.push(caract);
+        }
+
+        if (specs) {
+          lines.push(``);
+          lines.push(`📐 *Especificaciones*`);
+          lines.push(specs);
+        }
+
+        lines.push(``);
+        lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+        lines.push(`💬 Hola, me interesa este producto. ¿Podrían brindarme más información sobre disponibilidad y precio?`);
+
+        message = lines.join('\n');
       } else {
-        message = `¡Hola! Me interesa recibir información sobre ${productName}. ¿Pueden ayudarme?`;
+        message = `🏢 *GANG LIAN — Consulta de Producto*\n━━━━━━━━━━━━━━━━━━━━\n📦 *${productName}*\n\n💬 Hola, me interesa este producto. ¿Podrían brindarme más información sobre disponibilidad y precio?`;
       }
-      
-      // Codificar el mensaje
-      const encodedMessage = encodeURIComponent(message);
-      return `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+      return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     }
 
     // Función para cambiar de categoría desde dropdown
