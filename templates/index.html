@@ -1090,7 +1090,7 @@
         // Grid de productos - 5 columnas para más ancho
         const grid = document.createElement('div');
         grid.className = 'product-grid';
-        grid.style.cssText = 'display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-bottom: 60px;';
+        grid.style.cssText = 'display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-bottom: 60px;';
         
         categoryData.products.forEach(producto => {
           const card = document.createElement('article');
@@ -1101,7 +1101,7 @@
           
           const imageDiv = document.createElement('div');
           imageDiv.className = 'product-image';
-          imageDiv.style.cssText = 'position: relative; overflow: hidden; cursor: pointer; height: 280px; display: flex; flex-direction: column; background: rgba(137,174,177,.05); border-radius: 8px 8px 0 0;';
+          imageDiv.style.cssText = 'position: relative; overflow: hidden; cursor: pointer; height: clamp(140px, 25vw, 280px); display: flex; flex-direction: column; background: rgba(137,174,177,.05); border-radius: 8px 8px 0 0;';
           
           const whatsappUrl = generateWhatsAppUrl(producto.name, producto.description);
           
