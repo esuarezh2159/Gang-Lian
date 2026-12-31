@@ -775,11 +775,11 @@
     <div class="modal-content" style="width: 98%; max-width: 1600px; max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; padding: 0;">
       <button class="modal-close" onclick="closeCatalogModal()" style="top: 15px; right: 15px; font-size: 32px;">✕</button>
       
-      <div style="padding: 40px 50px;">
-        <h2 style="font-family: 'Manrope', sans-serif; font-size: 48px; margin: 0 0 40px; color: var(--paper); letter-spacing: -.06em; text-align: center;">Catálogo Completo</h2>
+      <div style="padding: clamp(16px, 4vw, 50px) clamp(16px, 4vw, 50px);">
+        <h2 style="font-family: 'Manrope', sans-serif; font-size: clamp(24px, 5vw, 48px); margin: 0 0 30px; color: var(--paper); letter-spacing: -.06em; text-align: center;">Catálogo Completo</h2>
         
         <!-- Pestañas de Categorías del Modal -->
-        <div id="catalogTabs" style="display: flex; gap: 15px; margin-bottom: 50px; border-bottom: 2px solid rgba(184,66,55,.15); overflow-x: auto; padding-bottom: 20px; padding-left: 0;">
+        <div id="catalogTabs" style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 2px solid rgba(184,66,55,.15); overflow-x: auto; padding-bottom: 16px; padding-left: 0; scrollbar-width: none; -ms-overflow-style: none;">
           <!-- Se llena con JavaScript -->
         </div>
         
@@ -1071,11 +1071,11 @@
         
         // Header de categoría
         const header = document.createElement('div');
-        header.style.cssText = 'margin-bottom: 50px; padding-bottom: 30px; border-bottom: 1px solid rgba(184,66,55,.1);';
+        header.style.cssText = 'margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(184,66,55,.1);';
         
         const title = document.createElement('h3');
         title.textContent = categoryName;
-        title.style.cssText = 'font-family: "Manrope", sans-serif; font-size: 32px; margin: 0 0 15px; letter-spacing: -.06em; color: var(--paper);';
+        title.style.cssText = 'font-family: "Manrope", sans-serif; font-size: clamp(20px, 4vw, 32px); margin: 0 0 10px; letter-spacing: -.06em; color: var(--paper);';
         header.appendChild(title);
         
         if (categoryData.description) {
@@ -1089,8 +1089,8 @@
         
         // Grid de productos - 5 columnas para más ancho
         const grid = document.createElement('div');
-        grid.className = 'product-grid';
-        grid.style.cssText = 'display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-bottom: 60px;';
+        grid.className = 'product-grid catalog-modal-grid';
+        grid.style.cssText = 'margin-bottom: 40px;';
         
         categoryData.products.forEach(producto => {
           const card = document.createElement('article');
@@ -1101,7 +1101,7 @@
           
           const imageDiv = document.createElement('div');
           imageDiv.className = 'product-image';
-          imageDiv.style.cssText = 'position: relative; overflow: hidden; cursor: pointer; height: clamp(140px, 25vw, 280px); display: flex; flex-direction: column; background: rgba(137,174,177,.05); border-radius: 8px 8px 0 0;';
+          imageDiv.style.cssText = 'position: relative; overflow: hidden; cursor: pointer; background: rgba(137,174,177,.05); border-radius: 8px 8px 0 0;';
           
           const whatsappUrl = generateWhatsAppUrl(producto.name, producto.description);
           
