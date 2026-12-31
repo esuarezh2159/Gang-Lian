@@ -7,14 +7,15 @@ from flask import Flask, render_template, request, send_file
 # Configurar Flask para servir assets estáticos desde la carpeta 'static'
 app = Flask(__name__, static_folder='static', static_url_path='/static')
 
-# ===== SISTEMA DE CACHÉ =====
+# ===== SISTEMA DE CACHÉ MEJORADO =====
 class CatalogCache:
-    """Sistema de caché con TTL para el catálogo dinámico"""
+    """Sistema de caché con TTL para el catálogo dinámico y URLs de imágenes"""
     def __init__(self, ttl_seconds=300):
         self.ttl_seconds = ttl_seconds
         self.data = None
         self.timestamp = None
         self.catalog_path = None
+        self.image_urls_cache = {}  # Caché de URLs de imágenes
         self.last_check = None
     
     def is_valid(self, catalog_path):
@@ -36,7 +37,9 @@ class CatalogCache:
     def get(self, catalog_path):
         """Obtiene datos del caché si es válido"""
         if self.is_valid(catalog_path):
+            print(f"[CACHE] ✅ Cache HIT - returning cached catalog data")
             return self.data
+        print(f"[CACHE] ❌ Cache MISS - will reload from filesystem")
         return None
     
     def set(self, data, catalog_path):
@@ -44,15 +47,32 @@ class CatalogCache:
         self.data = data
         self.timestamp = time.time()
         self.catalog_path = catalog_path
+        print(f"[CACHE] 💾 Cached {len(data)} categories at {time.strftime('%H:%M:%S')}")
     
     def clear(self):
         """Limpia el caché"""
         self.data = None
         self.timestamp = None
         self.catalog_path = None
+        self.image_urls_cache.clear()
+        print(f"[CACHE] 🗑️ Cache cleared")
+    
+    def cache_image_url(self, key, url):
+        """Cachea una URL de imagen"""
+        self.image_urls_cache[key] = {
+            'url': url,
+            'timestamp': time.time()
+        }
+    
+    def get_image_url(self, key):
+        """Obtiene una URL de imagen del caché"""
+        cached = self.image_urls_cache.get(key)
+        if cached and (time.time() - cached['timestamp']) < self.ttl_seconds:
+            return cached['url']
+        return None
 
-# Instancia global del caché
-catalog_cache = CatalogCache(ttl_seconds=300)  # 5 minutos
+# Instancia global del caché con TTL de 10 minutos (600 segundos)
+catalog_cache = CatalogCache(ttl_seconds=600)
 
 # Ruta explícita para servir imágenes hero
 @app.route('/hero-images/<filename>')

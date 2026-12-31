@@ -269,8 +269,16 @@
       <div class="product-grid" style="margin-bottom: 30px;">
         {% for producto in latest_products %}
         <article class="product-card" style="cursor: pointer; transition: all .3s ease;">
-          <div class="product-image" style="position: relative; overflow: hidden; cursor: pointer;" onclick="openProductModalFromElement(this)">
-            <img src="{{ producto.image }}" alt="{{ producto.name }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&#34;width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 14px;&#34;>[Imagen del producto]</div>';">
+          <div class="product-image" style="position: relative; overflow: hidden; cursor: pointer; background: linear-gradient(135deg, rgba(137,174,177,.08) 0%, rgba(184,66,55,.03) 100%);" onclick="openProductModalFromElement(this)">
+            <img 
+              data-src="{{ producto.image }}" 
+              alt="{{ producto.name }}" 
+              loading="lazy" 
+              class="lazy-image"
+              style="width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;" 
+              onerror="this.style.display='none'; this.parentElement.innerHTML+='<div style=&#34;width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 14px; position: absolute; top: 0; left: 0;&#34;>[Imagen del producto]</div>';">
+            <!-- Loading placeholder -->
+            <div class="image-placeholder" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #89aeb1; font-size: 12px; opacity: 0.5;">Cargando...</div>
             <span class="product-label">{{ producto.label }}</span>
             <span class="image-arrow" aria-hidden="true">↗</span>
           </div>
@@ -1135,15 +1143,16 @@
           
           const whatsappUrl = generateWhatsAppUrl(producto.name, producto.description);
           
-          // Imagen principal
+          // Imagen principal con lazy loading
           const img = document.createElement('img');
-          img.src = producto.image;
+          img.setAttribute('data-src', producto.image); // Usar data-src para lazy load
           img.alt = producto.name;
           img.loading = 'lazy';
-          img.style.cssText = 'width: 100%; height: 100%; object-fit: cover; pointer-events: none; flex: 1;';
+          img.className = 'lazy-image'; // Agregar clase para observer
+          img.style.cssText = 'width: 100%; height: 100%; object-fit: cover; pointer-events: none; flex: 1; opacity: 0; transition: opacity 0.3s ease;';
           img.onerror = function() {
             this.style.display = 'none';
-            this.parentElement.innerHTML = '<div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 13px;">[Imagen]</div>';
+            this.parentElement.innerHTML += '<div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 13px; position: absolute; top: 0; left: 0;">[Imagen]</div>';
           };
           imageDiv.appendChild(img);
           
@@ -1225,3 +1234,58 @@
   </script>
 </body>
 </html>
+
+
+  <!-- ===== LAZY LOADING SCRIPT FOR IMAGES ===== -->
+  <script>
+    // Intersection Observer para lazy loading inteligente
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('[LAZY LOAD] 🚀 Initializing intelligent lazy loading');
+      
+      const lazyImages = document.querySelectorAll('.lazy-image');
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const src = img.getAttribute('data-src');
+            
+            if (src) {
+              console.log(`[LAZY LOAD] 📸 Loading image: ${src}`);
+              
+              // Remover placeholder
+              const placeholder = img.parentElement.querySelector('.image-placeholder');
+              if (placeholder) {
+                placeholder.style.opacity = '0';
+                setTimeout(() => placeholder.remove(), 300);
+              }
+              
+              // Cargar imagen
+              img.src = src;
+              img.onload = function() {
+                img.style.opacity = '1';
+                console.log(`[LAZY LOAD] ✅ Image loaded successfully`);
+              };
+              img.onerror = function() {
+                console.log(`[LAZY LOAD] ❌ Image failed to load`);
+                img.style.opacity = '0';
+              };
+              
+              // Remover data-src y dejar de observar
+              img.removeAttribute('data-src');
+              observer.unobserve(img);
+            }
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '50px', // Comenzar a cargar 50px antes de que sea visible
+        threshold: 0.01
+      });
+      
+      lazyImages.forEach(img => {
+        imageObserver.observe(img);
+      });
+      
+      console.log(`[LAZY LOAD] 👀 Observing ${lazyImages.length} images`);
+    });
+  </script>
