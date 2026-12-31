@@ -9,7 +9,12 @@ from pathlib import Path
 project_dir = Path(__file__).parent.absolute()
 sys.path.insert(0, str(project_dir))
 
-from app import app
+from app import app, catalog_cache
+
+# Limpiar caché al iniciar la aplicación (tanto en desarrollo como en producción)
+print("[WSGI] 🧹 Clearing cache on application startup...")
+catalog_cache.clear()
+print("[WSGI] ✅ Cache cleared - application ready")
 
 # PythonAnywhere busca una variable llamada 'application'
 application = app

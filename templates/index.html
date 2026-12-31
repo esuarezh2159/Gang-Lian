@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Version: {{ timestamp }} -->
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -161,76 +162,49 @@
         }
 
         // ===== HERO CAROUSEL =====
-        // Variables globales del carrusel
         let heroCurrentIndex = 0;
         let heroImages = {{ hero_images | tojson }};
         let heroAutoPlayInterval = null;
         
-        console.log('=== HERO CAROUSEL INIT ===');
-        console.log('Total images:', heroImages.length);
-        console.log('Images data:', heroImages);
-        
         function updateHeroBackground() {
-          if (heroImages.length === 0) {
-            console.warn('⚠️ No hero images available');
-            return;
-          }
-          
+          if (heroImages.length === 0) return;
           const bgDiv = document.getElementById('heroBgImage');
           const bgDivBlur = document.getElementById('heroBgImageBlur');
-          
           if (bgDiv && bgDivBlur) {
             const imageUrl = heroImages[heroCurrentIndex].url;
-            const imageName = heroImages[heroCurrentIndex].name;
-            console.log(`📸 [${heroCurrentIndex}] Switching to: ${imageName} → ${imageUrl}`);
             bgDiv.style.backgroundImage = `url('${imageUrl}')`;
             bgDivBlur.style.backgroundImage = `url('${imageUrl}')`;
-            console.log(`✅ Background image updated`);
-          } else {
-            console.error('❌ heroBgImage or heroBgImageBlur element not found');
           }
-          
-          // Actualizar indicadores
           document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
-            if (idx === heroCurrentIndex) {
-              dot.style.background = 'rgba(240,242,239,1)';
-              dot.style.transform = 'scale(1.2)';
-            } else {
-              dot.style.background = 'rgba(240,242,239,0.5)';
-              dot.style.transform = 'scale(1)';
-            }
+            dot.style.background = idx === heroCurrentIndex ? 'rgba(240,242,239,1)' : 'rgba(240,242,239,0.5)';
+            dot.style.transform = idx === heroCurrentIndex ? 'scale(1.2)' : 'scale(1)';
           });
         }
         
         function heroCarouselNext() {
           heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
-          console.log(`→ Next: index now ${heroCurrentIndex}`);
           updateHeroBackground();
           resetAutoPlay();
         }
         
         function heroCarouselPrev() {
           heroCurrentIndex = (heroCurrentIndex - 1 + heroImages.length) % heroImages.length;
-          console.log(`← Prev: index now ${heroCurrentIndex}`);
           updateHeroBackground();
           resetAutoPlay();
         }
         
         function heroCarouselGoTo(index) {
           heroCurrentIndex = index;
-          console.log(`🎯 GoTo: index ${index}`);
           updateHeroBackground();
           resetAutoPlay();
         }
         
         function startAutoPlay() {
           if (heroImages.length <= 1) return;
-          
           heroAutoPlayInterval = setInterval(() => {
             heroCurrentIndex = (heroCurrentIndex + 1) % heroImages.length;
-            console.log(`⏱️ AutoPlay: index now ${heroCurrentIndex}`);
             updateHeroBackground();
-          }, 5000); // Cambiar imagen cada 5 segundos
+          }, 5000);
         }
         
         function resetAutoPlay() {
@@ -238,15 +212,10 @@
           startAutoPlay();
         }
         
-        // Iniciar carrusel
         document.addEventListener('DOMContentLoaded', () => {
-          console.log('🚀 DOMContentLoaded - initializing carousel');
           updateHeroBackground();
           startAutoPlay();
         });
-        
-        // Log inmediato para ver si heroImages se cargó
-        console.log('✅ Hero carousel script loaded');
       </script>
     </section>
 
@@ -1014,15 +983,8 @@
     // Función para abrir modal de catálogo completo
     function openCatalogModal() {
       const modal = document.getElementById('catalogModal');
-      
-      // Si es la primera vez, llenar los tabs y categorías
-      if (!window.catalogModalInitialized) {
-        renderCatalogTabs();
-        renderCatalogCategories();
-        window.catalogModalInitialized = true;
-      }
-      
-      // Mostrar modal
+      renderCatalogTabs();
+      renderCatalogCategories();
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
     }
@@ -1143,16 +1105,16 @@
           
           const whatsappUrl = generateWhatsAppUrl(producto.name, producto.description);
           
-          // Imagen principal con lazy loading
+          // Imagen principal - carga directa
           const img = document.createElement('img');
-          img.setAttribute('data-src', producto.image); // Usar data-src para lazy load
+          img.src = producto.image;
           img.alt = producto.name;
-          img.loading = 'lazy';
-          img.className = 'lazy-image'; // Agregar clase para observer
+          img.className = 'product-modal-image';
           img.style.cssText = 'width: 100%; height: 100%; object-fit: cover; pointer-events: none; flex: 1; opacity: 0; transition: opacity 0.3s ease;';
+          img.onload = function() { this.style.opacity = '1'; };
           img.onerror = function() {
             this.style.display = 'none';
-            this.parentElement.innerHTML += '<div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 13px; position: absolute; top: 0; left: 0;">[Imagen]</div>';
+            this.parentElement.innerHTML += '<div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(137,174,177,.1) 0%, rgba(184,66,55,.05) 100%); display: flex; align-items: center; justify-content: center; color: #89aeb1; font-size: 13px; position: absolute; top: 0; left: 0;">[Imagen no disponible]</div>';
           };
           imageDiv.appendChild(img);
           
@@ -1238,54 +1200,43 @@
 
   <!-- ===== LAZY LOADING SCRIPT FOR IMAGES ===== -->
   <script>
-    // Intersection Observer para lazy loading inteligente
-    document.addEventListener('DOMContentLoaded', function() {
-      console.log('[LAZY LOAD] 🚀 Initializing intelligent lazy loading');
-      
-      const lazyImages = document.querySelectorAll('.lazy-image');
-      const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const img = entry.target;
-            const src = img.getAttribute('data-src');
-            
-            if (src) {
-              console.log(`[LAZY LOAD] 📸 Loading image: ${src}`);
-              
-              // Remover placeholder
-              const placeholder = img.parentElement.querySelector('.image-placeholder');
-              if (placeholder) {
-                placeholder.style.opacity = '0';
-                setTimeout(() => placeholder.remove(), 300);
+    let globalImageObserver = null;
+
+    function initializeLazyLoading() {
+      if (!globalImageObserver) {
+        globalImageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              const src = img.getAttribute('data-src');
+              if (src) {
+                const placeholder = img.parentElement.querySelector('.image-placeholder');
+                if (placeholder) {
+                  placeholder.style.opacity = '0';
+                  setTimeout(() => placeholder.remove(), 300);
+                }
+                img.src = src;
+                img.onload = function() { img.style.opacity = '1'; };
+                img.removeAttribute('data-src');
+                observer.unobserve(img);
               }
-              
-              // Cargar imagen
-              img.src = src;
-              img.onload = function() {
-                img.style.opacity = '1';
-                console.log(`[LAZY LOAD] ✅ Image loaded successfully`);
-              };
-              img.onerror = function() {
-                console.log(`[LAZY LOAD] ❌ Image failed to load`);
-                img.style.opacity = '0';
-              };
-              
-              // Remover data-src y dejar de observar
-              img.removeAttribute('data-src');
-              observer.unobserve(img);
             }
-          }
-        });
-      }, {
-        root: null,
-        rootMargin: '50px', // Comenzar a cargar 50px antes de que sea visible
-        threshold: 0.01
+          });
+        }, { root: null, rootMargin: '50px', threshold: 0.01 });
+      }
+
+      document.querySelectorAll('.lazy-image').forEach(img => {
+        if (img.getAttribute('data-src')) {
+          globalImageObserver.observe(img);
+        }
       });
-      
-      lazyImages.forEach(img => {
-        imageObserver.observe(img);
-      });
-      
-      console.log(`[LAZY LOAD] 👀 Observing ${lazyImages.length} images`);
-    });
+    }
+
+    function observeNewImage(img) {
+      if (globalImageObserver && img.getAttribute('data-src')) {
+        globalImageObserver.observe(img);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initializeLazyLoading);
   </script>

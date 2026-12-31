@@ -4,256 +4,160 @@ from urllib.parse import quote
 from pathlib import Path
 from flask import Flask, render_template, request, send_file
 
-# Configurar Flask para servir assets estáticos desde la carpeta 'static'
 app = Flask(__name__, static_folder='static', static_url_path='/static')
 
-# ===== SISTEMA DE CACHÉ MEJORADO =====
+# ===== SISTEMA DE CACHÉ =====
 class CatalogCache:
-    """Sistema de caché con TTL para el catálogo dinámico y URLs de imágenes"""
-    def __init__(self, ttl_seconds=300):
+    """Caché con TTL para el catálogo dinámico"""
+    def __init__(self, ttl_seconds=600):
         self.ttl_seconds = ttl_seconds
         self.data = None
         self.timestamp = None
         self.catalog_path = None
-        self.image_urls_cache = {}  # Caché de URLs de imágenes
-        self.last_check = None
-    
+
     def is_valid(self, catalog_path):
-        """Verifica si el caché es válido"""
-        # Si no hay datos, no es válido
         if self.data is None or self.timestamp is None:
             return False
-        
-        # Si pasó el TTL, no es válido
         if time.time() - self.timestamp > self.ttl_seconds:
             return False
-        
-        # Si la carpeta del catálogo cambió, no es válido
         if self.catalog_path != catalog_path:
             return False
-        
         return True
-    
+
     def get(self, catalog_path):
-        """Obtiene datos del caché si es válido"""
         if self.is_valid(catalog_path):
-            print(f"[CACHE] ✅ Cache HIT - returning cached catalog data")
             return self.data
-        print(f"[CACHE] ❌ Cache MISS - will reload from filesystem")
         return None
-    
+
     def set(self, data, catalog_path):
-        """Almacena datos en el caché"""
         self.data = data
         self.timestamp = time.time()
         self.catalog_path = catalog_path
-        print(f"[CACHE] 💾 Cached {len(data)} categories at {time.strftime('%H:%M:%S')}")
-    
+
     def clear(self):
-        """Limpia el caché"""
         self.data = None
         self.timestamp = None
         self.catalog_path = None
-        self.image_urls_cache.clear()
-        print(f"[CACHE] 🗑️ Cache cleared")
-    
-    def cache_image_url(self, key, url):
-        """Cachea una URL de imagen"""
-        self.image_urls_cache[key] = {
-            'url': url,
-            'timestamp': time.time()
-        }
-    
-    def get_image_url(self, key):
-        """Obtiene una URL de imagen del caché"""
-        cached = self.image_urls_cache.get(key)
-        if cached and (time.time() - cached['timestamp']) < self.ttl_seconds:
-            return cached['url']
-        return None
 
-# Instancia global del caché con TTL de 10 minutos (600 segundos)
+
 catalog_cache = CatalogCache(ttl_seconds=600)
 
-# Ruta explícita para servir imágenes hero
-@app.route('/hero-images/<filename>')
-def serve_hero_image(filename):
-    """Serve hero carousel images from static/hero-images folder"""
-    allowed_files = ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg']
-    
-    # Security: only allow specific files
-    if filename not in allowed_files:
-        return "File not found", 404
-    
-    file_path = Path(__file__).parent / 'static' / 'hero-images' / filename
-    
-    if not file_path.exists():
-        print(f"[HERO] File not found: {file_path}")
-        return "File not found", 404
-    
-    print(f"[HERO] Serving: {filename}")
-    
-    response = send_file(str(file_path), mimetype='image/jpeg')
-    return response
-
-# Ruta al catálogo
 CATALOGO_PATH = Path(__file__).parent / 'Catalogo'
-
-# Número de WhatsApp de la empresa
 WHATSAPP_NUMBER = "+51974864315"
-
-PRODUCTS = [
-    {
-        "name": "Plataforma elevadora inteligente GL-01",
-        "category": "Plataformas",
-        "description": "Convierte cualquier mesa en una estación de trabajo activa, cómoda y adaptable.",
-        "image": "/static/no-image.svg",
-        "label": "MÁS VENDIDO",
-    },
-    {
-        "name": "Escritorio eléctrico Elevate Pro",
-        "category": "Escritorios",
-        "description": "Altura regulable con un movimiento. Diseñado para acompañar tu ritmo de trabajo.",
-        "image": "/static/no-image.svg",
-        "label": "ERGONOMÍA",
-    },
-    {
-        "name": "Silla ergonómica Ergo Flex",
-        "category": "Sillas",
-        "description": "Soporte inteligente y comodidad duradera para largas jornadas de concentración.",
-        "image": "/static/no-image.svg",
-        "label": "CONFORT DIARIO",
-    },
-    {
-        "name": "Estación ejecutiva Workstation",
-        "category": "Oficina integral",
-        "description": "Una solución completa para crear espacios profesionales, ordenados y productivos.",
-        "image": "/static/no-image.svg",
-        "label": "PROYECTOS",
-    },
-]
-
-CATEGORIES = ["Todos", "Plataformas", "Escritorios", "Sillas", "Oficina integral"]
 
 
 def load_catalog_data():
     """Carga dinámicamente todas las categorías y productos del catálogo con caché"""
     global catalog_cache
-    
-    # Intentar obtener del caché
+
     cached_data = catalog_cache.get(CATALOGO_PATH)
     if cached_data is not None:
         return cached_data
-    
-    # Si no está en caché, cargar desde el sistema de archivos
+
     categories = {}
-    
+
     if not CATALOGO_PATH.exists():
         catalog_cache.set(categories, CATALOGO_PATH)
         return categories
-    
-    # Iterar sobre cada categoría (carpetas principales en Catalogo/)
+
     for category_folder in sorted(CATALOGO_PATH.iterdir()):
         if not category_folder.is_dir():
             continue
-        
+
         category_name = category_folder.name.replace('_', ' ')
-        
-        # Leer descripción de la categoría (info.txt)
+
         category_info_file = category_folder / 'info.txt'
         category_desc = ""
         if category_info_file.exists():
             category_desc = category_info_file.read_text(encoding='utf-8')
-        
+
         products = []
-        
-        # Iterar sobre cada producto dentro de la categoría
+
         for product_folder in sorted(category_folder.iterdir()):
             if not product_folder.is_dir() or product_folder.name.startswith('.'):
                 continue
-            
-            # Obtener ID y nombre del producto
+
             folder_name = product_folder.name
             parts = folder_name.split('-', 1)
-            if len(parts) < 2:
-                continue
-            
-            product_id = parts[0]
-            product_name = parts[1].replace('_', ' ')
-            
-            # Leer descripción del producto (info.txt)
+
+            # Soportar formato "ID-NOMBRE" (ej: P001-MODELO_BASICO) o solo "ID" (ej: K9006)
+            if len(parts) >= 2:
+                product_id = parts[0]
+                product_name = parts[1].replace('_', ' ')
+            else:
+                product_id = folder_name
+                product_name = folder_name
+
             info_file = product_folder / 'info.txt'
             description = ""
             if info_file.exists():
                 description = info_file.read_text(encoding='utf-8')
-            
-            # Buscar todas las imágenes del producto
+
+            # Buscar imagen principal "imagen 1.ext" (CON espacio obligatorio)
+            primary_image = None
+            for img_ext in ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP']:
+                img_file = product_folder / f'imagen 1.{img_ext}'
+                if img_file.exists():
+                    primary_image = f"/catalogo/{category_folder.name}/{folder_name}/{img_file.name}"
+                    break
+
+            if not primary_image:
+                primary_image = "/static/no-image.svg"
+
+            # Buscar todas las imágenes para la galería
             images = []
-            for img_ext in ['jpg', 'jpeg', 'png', 'webp']:
-                img_files = sorted(product_folder.glob(f'imagen*.{img_ext}'))
+            for img_ext in ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP']:
+                img_files = sorted(product_folder.glob(f'imagen *.{img_ext}'))
                 for img_file in img_files:
                     image_url = f"/catalogo/{category_folder.name}/{folder_name}/{img_file.name}"
-                    images.append(image_url)
-            
-            # Si no hay imágenes, usar imagen por defecto
+                    if image_url not in images:
+                        images.append(image_url)
+
             if not images:
-                images = ["/static/no-image.svg"]
-            
-            # Primera imagen es la principal
-            primary_image = images[0]
-            
+                images = [primary_image]
+
             products.append({
                 "id": product_id,
                 "name": product_name,
                 "folder": folder_name,
                 "category_folder": category_folder.name,
                 "description": description,
-                "image": primary_image,  # Primera imagen (thumbnail)
-                "images": images,  # Todas las imágenes (para modal/galería)
+                "image": primary_image,
+                "images": images,
                 "label": "NUEVO",
             })
-        
-        if products:  # Solo agregar categoría si tiene productos
+
+        if products:
             categories[category_name] = {
                 "description": category_desc,
                 "products": products,
                 "folder": category_folder.name
             }
-    
-    # Almacenar en caché
+
     catalog_cache.set(categories, CATALOGO_PATH)
-    
     return categories
 
 
 def whatsapp_url(product_name, product_description=""):
-    """Genera URL de WhatsApp con mensaje mejorado del producto"""
-    # Crear mensaje personalizado
+    """Genera URL de WhatsApp con mensaje del producto"""
     if product_description:
-        # Extraer características del descripción
         description_text = product_description
         if 'Descripción:' in description_text:
             description_text = description_text.split('Descripción:')[1].split('Características')[0].strip()
-        
-        # Crear mensaje con características
         message = f"¡Hola! Me interesa este producto:\n\n📦 *{product_name}*\n\n{description_text}\n\n¿Pueden ayudarme con más información?"
     else:
-        # Mensaje simple
         message = f"¡Hola! Me interesa recibir información sobre {product_name}. ¿Pueden ayudarme?"
-    
+
     encoded_message = quote(message)
     return f"https://wa.me/{WHATSAPP_NUMBER.replace('+', '')}?text={encoded_message}"
 
 
 def get_latest_products(catalog_data, limit=4):
-    """Obtiene los últimos N productos del catálogo (en orden de categoría y luego por producto)"""
+    """Obtiene los últimos N productos del catálogo"""
     all_products = []
-    
-    # Recolectar todos los productos de todas las categorías
     for category_name, category_info in catalog_data.items():
         for product in category_info.get('products', []):
             all_products.append(product)
-    
-    # Retornar los últimos N productos
     return all_products[-limit:] if len(all_products) > limit else all_products
 
 
@@ -266,62 +170,57 @@ def load_company_info():
             'culture': 'Información no disponible',
             'advantages': 'Información no disponible'
         }
-    
     content = info_file.read_text(encoding='utf-8')
     sections = content.split('---')
-    
-    # Procesar cada sección
-    result = {
+    return {
         'about': sections[0].strip() if len(sections) > 0 else '',
         'culture': sections[1].strip() if len(sections) > 1 else '',
         'advantages': sections[2].strip() if len(sections) > 2 else ''
     }
-    
-    return result
 
 
 def get_hero_carousel_images():
     """Obtiene las imágenes del carrusel hero desde public/hero-images"""
     hero_images_path = Path(__file__).parent / 'public' / 'hero-images'
-    
     if not hero_images_path.exists():
         return []
-    
-    # Obtener todas las imágenes (jpg, jpeg, png, webp)
     images = []
     for ext in ['jpg', 'jpeg', 'png', 'webp']:
-        image_files = sorted(hero_images_path.glob(f'*.{ext}'))
-        for image_file in image_files:
-            images.append({
-                'url': f"/hero-images/{image_file.name}",
-                'name': image_file.name
-            })
-    
+        for image_file in sorted(hero_images_path.glob(f'*.{ext}')):
+            images.append({'url': f"/hero-images/{image_file.name}", 'name': image_file.name})
     return sorted(images, key=lambda x: x['name'])
 
 
 @app.after_request
 def add_cache_headers(response):
-    """Agrega headers HTTP de caché apropiados según el tipo de contenido"""
+    """Agrega headers HTTP de caché apropiados"""
     if request.path.startswith('/static/'):
-        # Archivos estáticos: 30 días
         response.cache_control.max_age = 2592000
         response.cache_control.public = True
     elif request.path.startswith('/catalogo/'):
-        # Imágenes del catálogo: 7 días
         response.cache_control.max_age = 604800
         response.cache_control.public = True
     elif response.content_type and 'html' in response.content_type:
-        # HTML: validar con servidor (no caché local)
         response.cache_control.max_age = 0
         response.cache_control.no_cache = True
-    
     return response
+
+
+@app.route('/hero-images/<filename>')
+def serve_hero_image(filename):
+    """Sirve imágenes del carrusel hero"""
+    allowed_files = ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg', 'hero-4.jpg']
+    if filename not in allowed_files:
+        return "File not found", 404
+    file_path = Path(__file__).parent / 'static' / 'hero-images' / filename
+    if not file_path.exists():
+        return "File not found", 404
+    return send_file(str(file_path), mimetype='image/jpeg')
 
 
 @app.get("/admin/cache/clear")
 def clear_cache():
-    """Endpoint para limpiar el caché (uso administrativo)"""
+    """Limpia el caché del catálogo"""
     global catalog_cache
     catalog_cache.clear()
     return {"status": "success", "message": "Caché limpiado correctamente"}, 200
@@ -329,16 +228,21 @@ def clear_cache():
 
 @app.get("/admin/cache/stats")
 def cache_stats():
-    """Endpoint para obtener estadísticas del caché"""
+    """Estadísticas del caché"""
     if catalog_cache.data is None:
         return {"cached": False, "ttl_seconds": catalog_cache.ttl_seconds}
-    
     time_remaining = catalog_cache.ttl_seconds - (time.time() - catalog_cache.timestamp)
+    products_by_category = {}
+    total_products = 0
+    for cat_name, cat_data in catalog_cache.data.items():
+        count = len(cat_data.get('products', []))
+        products_by_category[cat_name] = count
+        total_products += count
     return {
         "cached": True,
-        "products_count": sum(len(cat.get('products', [])) for cat in catalog_cache.data.values()),
+        "products_count": total_products,
         "categories_count": len(catalog_cache.data),
-        "cache_created_at": catalog_cache.timestamp,
+        "products_by_category": products_by_category,
         "cache_expires_in_seconds": max(0, int(time_remaining)),
         "ttl_seconds": catalog_cache.ttl_seconds
     }
@@ -346,42 +250,18 @@ def cache_stats():
 
 @app.get("/")
 def home():
-    """Ruta principal - Renderiza la página de inicio"""
+    """Ruta principal"""
     selected_category = request.args.get("categoria", "Todos")
     search = request.args.get("q", "").strip()
-    products = PRODUCTS
-    
-    # Cargar catálogo dinámico
+
     catalog_data = load_catalog_data()
-    
-    # Obtener los últimos 4 productos del catálogo
     latest_products = get_latest_products(catalog_data, limit=4)
-    
-    # Cargar información de la empresa
     company_info = load_company_info()
-    
-    # Obtener imágenes del carrusel hero
     hero_images = get_hero_carousel_images()
-    
-    # Crear categorías dinámicas a partir del catálogo
     dynamic_categories = ["Todos"] + list(catalog_data.keys())
-    
-    # Si la categoría seleccionada está en las dinámicas, usar el catálogo
-    if selected_category in dynamic_categories and selected_category != "Todos" and selected_category not in CATEGORIES:
-        # La categoría es del catálogo, mostrar productos del catálogo
-        # Pero mantener el flujo normal, el catálogo se muestra aparte
-        products = []
-    elif selected_category in CATEGORIES and selected_category != "Todos":
-        # Categoría estática, filtrar productos iniciales
-        products = [product for product in products if product["category"] == selected_category]
-    
-    if search:
-        # Buscar en productos iniciales
-        products = [product for product in products if search.casefold() in (product["name"] + " " + product["description"] + " " + product["category"]).casefold()]
-    
+
     return render_template(
         "index.html",
-        products=products,
         catalog_data=catalog_data,
         latest_products=latest_products,
         company_info=company_info,
@@ -390,30 +270,21 @@ def home():
         selected_category=selected_category,
         search=search,
         whatsapp_url=whatsapp_url,
+        timestamp=int(time.time()),
     )
 
 
 @app.get("/catalogo/<category>/<product>/<filename>")
 def serve_catalog_image(category, product, filename):
-    """Sirve imágenes del catálogo desde la carpeta Catalogo"""
+    """Sirve imágenes del catálogo"""
     file_path = CATALOGO_PATH / category / product / filename
-    
     if not file_path.exists():
         return "Imagen no encontrada", 404
-    
-    # Detectar MIME type basado en la extensión
     ext = file_path.suffix.lower()
-    mime_types = {
-        '.jpg': 'image/jpeg',
-        '.jpeg': 'image/jpeg',
-        '.png': 'image/png',
-        '.gif': 'image/gif',
-        '.webp': 'image/webp',
-    }
-    mime_type = mime_types.get(ext, 'image/jpeg')
-    
-    return send_file(file_path, mimetype=mime_type)
+    mime_types = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp'}
+    return send_file(file_path, mimetype=mime_types.get(ext, 'image/jpeg'))
 
 
 if __name__ == "__main__":
+    catalog_cache.clear()
     app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
