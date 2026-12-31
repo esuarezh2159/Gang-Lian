@@ -303,6 +303,11 @@
   }
 }
 
+/* ===== PRODUCT MODAL BODY RESPONSIVE ===== */
+.product-modal-body{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:900px){.product-modal-body{grid-template-columns:1fr;gap:24px}}
+@media(max-width:480px){.product-modal-body{gap:16px}}
+
 /* ===== PRODUCT IMAGE HEIGHTS REFINED ===== */
 @media(max-width:768px) { .product-image { height: 180px; } }
 @media(max-width:480px) { .product-image { height: 150px!important; } }
